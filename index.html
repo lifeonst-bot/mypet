@@ -3062,8 +3062,8 @@ function onbBack(){if(!ONB.step)return false;if(ONB.step>1){const y=ONB.step==3?
 $('breedSet').onclick=()=>{ONB.edit=true;ONB.pick=byId(BREED);onbGo(1)}
 $('breedNow').innerHTML=avatar(byId(BREED))+'<b>'+byId(BREED).n+'</b>'
 if(!LS.get('breed',null))onbShow(1)
-/* 홈 화면 아이콘과 이름도 우리집 막내로 (아이폰은 "홈 화면에 추가"할 때 이 그림을 씀) */
-if(LS.get('breed',null))try{const ic=document.createElement('canvas'),b=byId(BREED),x=ic.getContext('2d');ic.width=ic.height=180;x.scale(180/512,180/512);x.fillStyle='#'+b.b;x.fillRect(0,0,512,512);for(const r of b.g.split(';')){const v=r.split(',');x.fillStyle='#'+v[4];x.fillRect(+v[0],+v[1],+v[2],+v[3])}$('icon').href=ic.toDataURL();document.querySelector('meta[name=apple-mobile-web-app-title]').content=dogName()}catch(e){}
+/* 홈 화면 아이콘: 또리 앱과 같은 그림. 아이폰에 추가할 때 이름은 우리집 막내 이름으로 */
+try{const ic=document.createElement('canvas');ic.width=ic.height=180;const x=ic.getContext('2d');for(const [c,...r] of [['#7ec850',0,0,180,180],['#fff',40,45,100,95],['#ebe4d6',22,55,20,60],['#ebe4d6',138,55,20,60],['#222',62,78,14,16],['#222',104,78,14,16],['#222',82,102,16,11],['#d33a3a',40,140,100,14]]){x.fillStyle=c;x.fillRect(...r)}$('icon').href=ic.toDataURL();if(LS.get('breed',null))document.querySelector('meta[name=apple-mobile-web-app-title]').content=dogName()}catch(e){}
 if(CAT)$('ballBtn').textContent='🧶'
 /* 앱 설치하기 버튼: 폰이 설치를 허락할 때만 보임 (안드로이드 크롬) */
 let instEv=null
