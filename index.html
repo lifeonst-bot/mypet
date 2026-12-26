@@ -14,7 +14,7 @@ var url=location.href,ios=/iPhone|iPad|iPod/i.test(ua)
 if(kakao)location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)
 else if(/Line\//i.test(ua))location.href=url+(url.indexOf('?')<0?'?':'&')+'openExternalBrowser=1'
 else if(!ios)location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'
-document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:#2b2118f2;color:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;font:bold 18px sans-serif;line-height:1.6'
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:#fff8ee;color:#54433a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;font:bold 18px sans-serif;line-height:1.6'
 d.innerHTML='<div style="font-size:60px">🐾</div><div>'+(ios?'<b>사파리</b>로 열어야<br>홈 화면에 추가하고<br>사진을 저장할 수 있어요':'<b>크롬</b>으로 열어야<br>앱으로 설치하고<br>사진을 저장할 수 있어요')+'</div><div style="font-size:15px;opacity:.85">'+(ios?'오른쪽 아래 <b>⋯</b> 또는 <b>나침반</b> 버튼 →<br>"Safari로 열기"를 눌러 주세요':'오른쪽 위·아래 <b>⋮</b> 버튼 →<br>"다른 브라우저로 열기"를 눌러 주세요')+'</div><button id=copyUrl style="font:bold 16px sans-serif;padding:12px 22px;border-radius:8px;border:3px solid #1d140c;background:#5b9b37;color:#fff">주소 복사하기</button>'
 document.body.appendChild(d);document.getElementById('copyUrl').onclick=function(){try{navigator.clipboard.writeText(url).then(function(){alert('복사했어요! '+(ios?'사파리':'크롬')+' 주소창에 붙여넣어 주세요.')})}catch(e){prompt('이 주소를 복사해 주세요',url)}}},900)})})()
 </script>
@@ -88,6 +88,12 @@ body.inroom #roomBtn{display:none!important}
 #walkHome{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:6;width:50px;height:46px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:22px;border-radius:6px;padding:0}
 @keyframes kturn{0%,25%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 @keyframes gul{50%{box-shadow:0 0 18px 6px #ffd23f}}
+.gr{display:grid;grid-template-columns:1.9fr repeat(4,1fr);font-size:15px;padding:4px 8px;margin-bottom:3px;background:#0004}
+.gr span:first-child{text-align:left}
+.gr.t0{border-left:5px solid #3f9bff}
+.gr.t1{border-left:5px solid #ff4a42}
+.gr.hd{background:none;font-size:13px;padding:0 13px;opacity:.85}
+.gr span{white-space:nowrap}
 @keyframes mlow{from{opacity:.35}to{opacity:1}}
 @keyframes mvc{from{transform:translateY(40px);opacity:0}}
 body.inroom #walkHome{display:block}
@@ -95,6 +101,7 @@ body.inroom #bar,body.inroom #ballBtn,body.inroom #kissBtn,body.inroom #tip,body
 body.inroom #pad{bottom:calc(40px + env(safe-area-inset-bottom))}
 @keyframes thump{0%,46%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffe27aaa}10%{transform:scale(1.28)}20%{transform:scale(.95)}30%{transform:scale(1.2);box-shadow:0 0 0 13px #ffe27a00}40%{transform:scale(1)}}
 @keyframes kgl{to{filter:brightness(1.25)}}
+.gr{background:#ffffff12;border-radius:11px}
 @keyframes xin{from{transform:translateX(-50%) scale(.4);opacity:0}}
 #mapFade{position:fixed;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity .17s}
 .sw{display:inline-block;width:38px;height:38px;background:linear-gradient(var(--t) 0 30%,var(--s) 30%);border:2px solid #0005;vertical-align:middle}
@@ -192,6 +199,34 @@ textarea{height:90px;resize:none}
 #breedNow{display:flex;align-items:center;gap:12px;margin-bottom:10px}#breedNow svg{width:64px;border-radius:14px}
 .inst{width:100%;font-size:18px;padding:13px;margin-bottom:16px}.inst[hidden]{display:none}
 #onbTip[hidden]{display:none}
+/* ===== 밝고 둥근 메뉴 옷 ===== */
+:root{color-scheme:light;--ink:#54433a;--sub:#937e70;--cream:#fff8ee;--card:#fff;--line:#f0e3d2;--mint:#5dbfa0;--mintD:#48a98a;--coral:#ff8577}
+#title{padding:10px 20px 11px;font-size:18px;letter-spacing:0;color:var(--ink);text-shadow:none;background:#fffffff0;border:0;border-radius:999px;box-shadow:0 4px 14px #3b5b7a2e;max-width:72vw}
+#ballBtn,#kissBtn,#roomBtn{border:0;background:#fffffff0;box-shadow:0 4px 14px #3b5b7a38}#ballBtn:active,#kissBtn:active,#roomBtn:active{transform:scale(.93)}
+#pad{border:0;background:#ffffff4d;box-shadow:inset 0 0 0 2px #ffffff80}#stick{background:#ffffffe6;box-shadow:0 3px 9px #3b5b7a3a}
+#tip{background:#ffffffe6;color:var(--sub);box-shadow:0 3px 10px #3b5b7a2b}
+#bar{gap:2px;padding:8px 10px calc(9px + env(safe-area-inset-bottom));background:#fffffffa;border:0;border-radius:26px 26px 0 0;box-shadow:0 -4px 18px #3b5b7a26}
+#bar button{border:0;background:none;color:var(--ink);text-shadow:none;border-radius:18px;font-size:12px;padding:6px 0 5px;gap:3px}#bar button span{font-size:25px}#bar button:active{transform:none;background:#fdeede}
+#bubble{border:0;border-radius:26px;padding:14px 22px;color:var(--ink);box-shadow:0 6px 18px #3b5b7a33}#bubble:before{display:none}#bubble:after{bottom:-10px;margin-left:-10px;border:11px solid transparent;border-top-color:#fff;border-bottom:0;transform:none}
+#walkHome{border:0;background:#fffffff0;border-radius:50%;width:48px;height:48px;box-shadow:0 4px 14px #3b5b7a38}
+.sheet{background:var(--cream);color:var(--ink)}.head{background:var(--cream);border:0;padding:18px 20px 8px}.head h2{font-size:22px;font-weight:900}.head h2 small{font-size:14px;color:var(--sub)}
+.btn{border:0;background:var(--mint);color:#fff;border-radius:999px;padding:11px 18px;text-shadow:none;box-shadow:0 2px 0 var(--mintD)}.btn:active{transform:translateY(1px);box-shadow:none}.btn.gray{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.red{background:#ffe7e3;color:#d2503f;box-shadow:none}.btn:disabled{opacity:1;background:#d9e6df;color:#fff;box-shadow:none}
+.sheet .head [data-close]{border-radius:50%;width:58px;height:58px;padding:0;color:var(--ink);background:#fff;box-shadow:0 4px 16px #3b5b7a38}#photoAdd,#videoAdd{right:86px;height:58px;padding:0 24px;box-shadow:0 4px 16px #3b5b7a38}
+.body{padding:10px 18px calc(24px + env(safe-area-inset-bottom))}.info,.gift small,.empty{color:var(--sub)}
+.grid{gap:8px}.tile{background:#f3e6d6;border-radius:16px}.ph{background:linear-gradient(#cdeedd,#a9dcc6)}.ph small{color:#3f7a66}
+.gifts{gap:10px}.gift{background:var(--card);border:0;border-radius:20px;color:var(--ink);box-shadow:0 2px 8px #8a6a4a1c}#giftGrid .gift{padding:12px 2px}
+.row label{color:var(--ink)!important}.row{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 2px 8px #8a6a4a14;margin:0 0 14px!important}
+input[type=text],input[type=date],textarea{border:0!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;background:#fffdf9!important;border-radius:14px!important;color:var(--ink)!important;padding:12px 14px!important}input:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--mint)!important}
+input[type=range]{accent-color:#2f9a7b}.meter{background:#f0e3d2!important;border:0!important;border-radius:99px!important;overflow:hidden}.meter i{background:var(--mint)!important;border-radius:99px}
+.letter{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;box-shadow:0 2px 8px #8a6a4a14}.letter small{color:var(--sub)!important}.letter button{color:#d2503f!important}
+.house{background:var(--cream)}.frame{border:6px solid #fff;border-radius:18px;box-shadow:0 3px 12px #8a6a4a30;padding:0;overflow:visible}.frame img{border-radius:12px}.fcap{color:var(--sub)}.tv{background:#fff;border-radius:22px;box-shadow:0 3px 12px #8a6a4a30}.tv .scr{border-radius:14px;background:#e9f3f1}.tv:after{display:none}
+.mailCard{background:#fff;border:0;border-radius:24px;box-shadow:0 3px 12px #8a6a4a26}#mailPhoto img{border-radius:16px}.paper{border-radius:20px;background:#fff;box-shadow:0 2px 8px #8a6a4a14}
+#exitDlg .dlg{background:#fff;color:var(--ink);border:0;border-radius:28px;box-shadow:0 12px 40px #0004}#toast{background:#fffffff7!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;box-shadow:0 6px 22px #3b5b7a40!important}
+#byeScr{background:linear-gradient(#bfe6ff,#fff1dc);color:var(--ink)}#byeScr b{background:none;border:0;box-shadow:none;color:var(--ink);text-shadow:none}#byeScr small{color:var(--sub)}
+.vtop{background:#1c1a19}#mapFade{background:#fff6ea}
+#onb{background:var(--cream);color:var(--ink)}#onb .btn{border:0;box-shadow:0 2px 0 var(--mintD)}#onb .btn.gray{box-shadow:inset 0 0 0 1.5px var(--line)}#onb .btn:disabled{box-shadow:none}#onbGrid button.on,#onbIn:focus{border-color:var(--mint)}#onb p,.onbB,#onbKind{color:var(--sub)}
+
+#tip{bottom:auto!important;right:auto!important;left:14px;top:calc(66px + env(safe-area-inset-top))}
 </style></head><body>
 <canvas id=c></canvas>
 <div id=title><span id=titleText></span><span id=candleMark hidden>🕯️</span><span id=xlights></span></div>
@@ -582,7 +617,8 @@ const stageOf=fur=>{const hx=c=>{const n=parseInt(c,16);return [n>>16,n>>8&255,n
   dark:{wall:'ffd86e',path:['e9dcc4','ddcfb5','f2e7d2'],room:'ffe19a',floor:['dcc3a0','e3ccab','d3b995','dfc7a5','e8d3b5']},
   grey:{wall:'ffb48f',path:lum>.66?['c79a78','bb8d6b','d2a886']:['eadbc2','decdb1','f3e6d0'],room:'ffcdb2',floor:['d9bd98','e0c6a3','cfb28c','dcc19d','e6ceae']},
   warm:{wall:lum>.75?'62b4c6':'7fd6dc',path:lum>.7?['a7b4d2','98a6c8','b7c2dc']:['cfd6ea','c0c9e2','dde3f2'],room:lum>.75?'86c6d4':'a6e2e4',floor:lum>.75?['8f7a6e','98847a','877266','938074','9f8b80']:['bfcbe0','cad5e8','b4c1d8','c5d0e4','d2dcec']}}[k]
- return {k,...S,fade:[.06,.2]}}
+ const rug={white:['8fb0de','eaf2fc','bcd3f0'],dark:['ffb98f','fff7ea','ffe6c4'],grey:['ffab9c','fff7ea','ffe0d4'],warm:['a8c8ee','f4f9ff',lum>.7?'8fb3dc':'dbe9fa']}[k]
+ return {k,rug,...S,fade:[0,.1]}}
 const STG=stageOf(DOG.face||DOG.fur)
 let g = c.getContext("webgl"), p = g && g.createProgram();
 if (g) {
@@ -601,7 +637,9 @@ if (g) {
   var shader = shader2;
   shader2(g.VERTEX_SHADER, `attribute vec3 pos,col;uniform vec4 cam;uniform vec4 off;uniform vec3 loc;uniform float rl,pt,cyy,scl;uniform vec2 f,nf;varying vec3 color,w;
 void main(){w=pos;color=col;float cy=cos(off.w),sy=sin(off.w);vec3 L=(pos+loc)*scl;float cp=cos(pt),sp=sin(pt);L=vec3(L.x,L.y*cp-L.z*sp,L.y*sp+L.z*cp);float cr=cos(rl),sr=sin(rl);L=vec3(L.x*cr-L.y*sr,L.x*sr+L.y*cr,L.z);vec3 P=vec3(L.x*cy+L.z*sy,L.y,-L.x*sy+L.z*cy)+off.xyz;vec3 a=P-vec3(cam.x,cyy,cam.y);float s=sin(cam.z),q=cos(cam.z),d=a.x*s-a.z*q,u=cos(cam.w),v=sin(cam.w),z=d*u+a.y*v;gl_Position=vec4((a.x*q+a.z*s)*f.x,(a.y*u-d*v)*f.y,z*nf.x-nf.y,z);}`), shader2(g.FRAGMENT_SHADER, `precision highp float;uniform float nz,al;uniform vec2 bgf;uniform vec2 fg;uniform vec3 tint,fogc;varying vec3 color,w;
-void main(){vec3 k=floor(w*8.0+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);vec3 o=color*(1.+(.16*r-.08)*nz)*tint;o=mix(vec3(dot(o,vec3(.3,.59,.11))),o,1.-bgf.x);o=mix(o,fogc,bgf.y);gl_FragColor=vec4(mix(o,fogc,smoothstep(fg.x,fg.y,gl_FragCoord.w>0.?1./gl_FragCoord.w:0.)),al);}`), g.linkProgram(p), g.useProgram(p), g.uniform2f(g.getUniformLocation(p, "nf"), 1.001, 0.08), g.enable(g.DEPTH_TEST);
+float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){if(nz<-5.){float r=nz<-8.5?length(w.xy)/1.75:length(w.xz/vec2(1.02,1.3));gl_FragColor=vec4(color,al*pow(max(0.,1.-r*r),1.6));return;}vec3 color=color;if(nz<0.){float ds=1./gl_FragCoord.w,n1=1.-smoothstep(7.,24.,ds),n2=1.-smoothstep(3.,10.,ds),a=vn(w*.7),b=vn(w*4.3),e=vn(w*17.),f=vn(w*vec3(61.,47.,61.)),gr=smoothstep(.02,.1,color.g-max(color.r,color.b)),br=smoothstep(.12,.3,color.r-color.b)*(1.-gr);if(gr>.5&&w.y>1.8&&vn(w*5.1)>.7)discard;vec3 nat=color*vec3(.7,.79,.5)*(.62+.3*a+.42*b+n1*.55*(e-.5)+n2*.45*(f-.5));float s=1.+.07*(a-.5)+.09*(b-.5)+n1*.12*(e-.5)+n2*.12*(f-.5)+br*n1*.2*(vn(w*vec3(3.,38.,3.))-.5);color=mix(color*(1.+(s-1.)*-nz),nat,gr*(1.-.5*step(-.6,nz)));}vec3 k=floor(w*8.0+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);vec3 o=color*(1.+(.16*r-.08)*max(nz,0.))*tint;o=mix(vec3(dot(o,vec3(.3,.59,.11))),o,1.-bgf.x);o=mix(o,fogc,bgf.y);gl_FragColor=vec4(mix(o,fogc,smoothstep(fg.x,fg.y,gl_FragCoord.w>0.?1./gl_FragCoord.w:0.)),al);}`), g.linkProgram(p), g.useProgram(p), g.uniform2f(g.getUniformLocation(p, "nf"), 1.001, 0.08), g.enable(g.DEPTH_TEST);
 }
 let data = [], seed = 75, R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 let SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
@@ -615,87 +653,84 @@ function box(x, y, z, a, b, d, h) {
     }
   });
 }
-let wood = "754029", leaf = "469649", cream = STG.wall;
-box(-24.5, -1, 0, 101, 1, 150, "83bf47");
-box(-24.5, -1, -137.5, 101, 1, 125, "83bf47");
-box(-24.5, -1, 137.5, 101, 1, 125, "83bf47");
-box(126, -1, -150, 200, 1, 100, "83bf47");
-box(126, -1, 150, 200, 1, 100, "83bf47");
-box(276, -1, 0, 100, 1, 400, "83bf47");
-for (let i = 0; i < 1800; i++) box(R() * 40 - 20, 2e-3, R() * 40 - 20, 0.32, 3e-3, 0.23, R() < 0.5 ? "95ca52" : "74af42");
-box(0, 0, -2, 8, 3.5, 6, cream);
-box(0, 0, -2, 8.1, 0.45, 6.1, "93887d");
-for (let i = 0; i < 8; i++) {
-  box(0, 3.5 + i * 0.36, -2, 8 - i, 0.36, 6, cream);
-  for (let s of [-1, 1]) box(s * (4.2 - i * 0.55), 3.38 + i * 0.36, -2, 0.98, 0.41, 7.5, i % 2 ? "bc4932" : "d15a39");
-}
-box(0, 6.22, -2, 1, 0.35, 7.5, "9f392a");
-box(2.5, 4, -2.6, 1, 3.4, 1, "a75840");
-box(2.5, 7.4, -2.6, 1.25, 0.3, 1.25, wood);
-for (let k = 0; k < 5; k++) box(2.5 + (k % 2 ? 0.22 : -0.22), 5.05 + k * 0.45, -2.6 + 0.5, 0.42, 0.07, 0.02, "8a4630");
-box(0, 0.12, 1.09, 1.52, 2.65, 0.22, wood);
-box(0, 0.17, 1.23, 1.19, 2.35, 0.1, "bc7438");
-box(0.39, 1.23, 1.34, 0.14, 0.14, 0.14, "ffd454");
-box(0, 0, 1.53, 2, 0.18, 1, "c6ac91");
-box(0, 2.98, 1.58, 3.2, 0.25, 1.8, wood);
-for (let s of [-1, 1]) {
-  for (let z of [-5, 1]) box(3.89 * s, 0, z, 0.38, 3.6, 0.38, wood);
-  box(s * 1.32, 0, 2.15, 0.22, 3, 0.22, wood);
-  for (let z of [1.13, -5.13]) {
-    let x = s * 2.59;
-    box(x, 1, z, 1.85, 1.76, 0.18, wood);
-    for (let k of [-1, 1]) for (let j of [0, 1]) box(x + 0.39 * k, 1.15 + j * 0.76, z, 0.69, 0.66, 0.22, "84d9ee");
-    box(x, 0.83, z, 2, 0.28, 0.64, "bd6b3c");
-    for (let i = -3; i <= 3; i++) box(x + i * 0.23, 1.11, z + Math.sign(z) * 0.2, 0.22, 0.22, 0.22, i % 2 ? "ff5871" : leaf);
-  }
-  for (let z of [-3.4, -0.6])
-    box(s * 4.03, 1, z, 0.18, 1.8, 1.7, wood), box(s * 4.06, 1.16, z, 0.2, 1.46, 1.4, "82cfea");
-  for (let i = 0; i < 14; i++) {
-    let z = 2.8 + i * 1.1, x = s * (2.1 + R() * 0.45);
-    box(x, 0, z, 1.2, 0.02, 1.15, "588f38"), box(x, 0, z, 0.94, 0.48, 0.98, leaf), box(x, 0.48, z, 0.63, R() * 0.44, 0.65, "60ac38");
-    for (let j = 0; j < 4; j++) {
-      let u = s * (1.26 + R() * 0.38), v = z + R(), h = 0.28 + R() * 0.4;
-      box(u, 0, v, 0.06, h, 0.06, leaf), box(u, h, v, 0.23, 0.18, 0.21, ["ff3f62", "ffbf18", "fffbea", "c478ff"][i % 4]), box(u, h + 0.18, v, 0.1, 0.05, 0.1, "ffdf44");
+/* ===== 둥근 그림책 그림체: 공, 기둥, 모서리가 둥근 상자. 빛은 꼭짓점마다 미리 계산해 부드럽게 이어짐 ===== */
+const LOWD=!document.createElement('canvas').getContext('webgl')/* 3D가 안 되는 기기는 간단히 */
+function sLit(c,nx,ny,nz,ao=1){const n=parseInt(c,16),d=Math.max(0,-.38*nx+.74*ny+.55*nz),k=(.76+.27*d+.05*ny)*ao,s=1-Math.min(1,k);return [(n>>16)/255*k*(1-s*.12),(n>>8&255)/255*k*(1-s*.06),(n&255)/255*(k+s*.07)]}
+function sQuad(a,b,c,d){for(const v of [a,b,c,a,c,d])data.push(v[0],v[1],v[2],v[3],v[4],v[5])}
+/* 가로 n칸, 세로 m칸 그물. f(i,j) → 자리와 색 여섯 숫자 */
+function sGrid(n,m,f){let p=[];for(let i=0;i<=n;i++)p.push(f(i,0));for(let j=1;j<=m;j++){const q=[];for(let i=0;i<=n;i++)q.push(f(i,j));for(let i=0;i<n;i++)sQuad(p[i],p[i+1],q[i+1],q[i]);p=q}}
+function sBall(x,y,z,rx,ry,rz,c,n=12,m=8,lo=.9){if(LOWD){n=5;m=3}sGrid(n,m,(i,j)=>{const a=i/n*6.28318,b=j/m*3.14159-1.5708,u=Math.cos(b),nx=Math.cos(a)*u,ny=Math.sin(b),nz=Math.sin(a)*u;return [x+nx*rx,y+ny*ry,z+nz*rz,...sLit(c,nx,ny,nz,lo+(1-lo)*(ny*.5+.5))]})}
+function sCyl(x,y,z,r0,r1,h,c,n=12,cap=1,lo=.92){if(LOWD)n=6;sGrid(n,1,(i,j)=>{const a=i/n*6.28318,r=j?r1:r0;return [x+Math.cos(a)*r,y+j*h,z+Math.sin(a)*r,...sLit(c,Math.cos(a),0,Math.sin(a),j?1:lo)]});if(cap)sDisc(x,y+h,z,r1,r1,c,n)}
+function sDisc(x,y,z,rx,rz,c,n=16,c2){if(n&1)n++;const k=sLit(c,0,1,0),e=c2?sLit(c2,0,1,0):k,p=i=>[x+Math.cos(i/n*6.28318)*rx,y,z+Math.sin(i/n*6.28318)*rz,...e];for(let i=0;i<n;i+=2)sQuad([x,y,z,...k],p(i),p(i+1),p(i+2))}
+/* 앞을 보는 동그라미(또는 반원) 판 */
+function sFace(x,y,z,rx,ry,c,n=16,a0=0,a1=6.28318){const k=sLit(c,0,0,1),p=i=>[x+Math.cos(a0+(a1-a0)*i/n)*rx,y+Math.sin(a0+(a1-a0)*i/n)*ry,z,...k];for(let i=0;i<n;i+=2)sQuad([x,y,z,...k],p(i),p(i+1),p(i+2))}
+/* 모서리가 둥근 상자. y 는 바닥. rz 로 기울임 */
+function sBox(x,y,z,w,h,d,c,r=.08,q=1,rz=0,lo=1){r=Math.min(r,w/2,h/2,d/2);const N=4*(q+1),M=2*(q+1)-1,cs=Math.cos(rz),sn=Math.sin(rz),ang=i=>{const k=(i/(q+1))|0,j=i%(q+1);return [(k+j/q)*1.570796,k%4]};sGrid(N,M,(i,j)=>{const [a,k]=ang(i%N),kv=j>q?1:0,b=(kv?(j-q-1)/q:j/q-1)*1.570796,u=Math.cos(b),nx=Math.cos(a)*u,ny=Math.sin(b),nz=Math.sin(a)*u,px=(k==0||k==3?1:-1)*(w/2-r)+nx*r,py=(kv?1:-1)*(h/2-r)+ny*r,pz=(k<2?1:-1)*(d/2-r)+nz*r;return [x+px*cs-py*sn,y+h/2+px*sn+py*cs,z+pz,...sLit(c,nx*cs-ny*sn,nx*sn+ny*cs,nz,lo+(1-lo)*(py/h+.5))]})}
+/* ===== 앞마당: 둥근 나무, 몽글한 구름, 매끈한 잔디와 길, 그림책 오두막 ===== */
+const TREES = [], MAIL = [1.5, 11], BENCH = [-1.6, 8.2], BOWL = [-0.95, 11];
+{
+  const GR = "a9dd80";
+  for (const [x, z, w, d] of [[-24.5, 0, 101, 150], [-24.5, -137.5, 101, 125], [-24.5, 137.5, 101, 125], [126, -150, 200, 100], [126, 150, 200, 100], [276, 0, 100, 400]]) box(x, -1, z, w, 1, d, GR);
+  /* 잔디 얼룩은 크고 옅은 동그라미로 */
+  if (!LOWD) for (let i = 0; i < 130; i++) { const x = R() * 46 - 23, z = R() * 44 - 20, r = 0.8 + R() * 2; sDisc(x, 4e-3 + i * 9e-5, z, r, r * (0.6 + R() * 0.3), i % 3 ? "b4e48d" : "9fd475", 14); }
+  if (!LOWD) for (let i = 0; i < 170; i++) { const x = R() * 26 - 13, z = R() * 22 - 4; if (Math.abs(x) < 1.5 || Math.abs(x) < 4.4 && z < 1.6) continue; for (const [a, b, h] of [[0, 0, 0.17], [0.05, 0.02, 0.12], [-0.05, 0.02, 0.13]]) sCyl(x + a, 0, z + b, 0.022, 2e-3, h, i % 2 ? "86c65f" : "95d06c", 3, 0); }
+  /* 길: 가장자리가 부드럽게 물결침 */
+  const P = STG.path, wv = (z, s) => s * (1.14 + 0.045 * Math.sin(z * 1.7 + s)), strip = (k, y, c) => { const l = sLit(c, 0, 1, 0); for (let i = 0; i < 60; i++) { const z0 = 1.9 + i * 0.25, z1 = z0 + 0.25; sQuad([wv(z0, -1) * k, y, z0, ...l], [wv(z1, -1) * k, y, z1, ...l], [wv(z1, 1) * k, y, z1, ...l], [wv(z0, 1) * k, y, z0, ...l]); } };
+  strip(1.07, 0.018, P[1]), strip(1, 0.026, P[0]);
+  for (let i = 0; i < 34; i++) { const z = 2.4 + i * 0.42, x = (i % 3 - 1) * 0.62 + (R() - 0.5) * 0.2; sDisc(x, 0.032 + i * 1e-4, z, 0.27 + R() * 0.08, 0.17 + R() * 0.03, P[2], 14); }
+  /* 오두막 */
+  const wall = STG.wall, cream = "fff6e6", roof = "ff9a86", roof2 = "ff8c78", wd = "c98f62";
+  sBox(0, 0, -2, 8, 3.7, 6, wall, 0.4, 3, 0, 0.93), sBox(0, 0, -2, 8.3, 0.42, 6.3, "e9dfd2", 0.16, 2);
+  { const l = sLit(wall, 0, 0, 1), v = (x, y, z) => [x, y, z, ...l]; for (const z of [0.995, -4.995]) sQuad(v(-3.95, 3.3, z), v(3.95, 3.3, z), v(0, 6.35, z), v(0, 6.35, z)); }
+  /* 지붕: 둥근 이엉을 겹겹이 */
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const u = i / 5; sBox(s * (4.35 - u * 4.02), 3.02 + u * 3.02, -2, 1.42, 0.46, 7.7 - (i % 2) * 0.1, i % 2 ? roof : roof2, 0.22, 2, -s * 0.52); }
+  sBox(0, 6.28, -2, 0.9, 0.46, 7.8, roof2, 0.22, 2);
+  sBox(2.5, 4.6, -2.6, 0.95, 2.7, 0.95, "f3d9c6", 0.2, 2), sBox(2.5, 7.2, -2.6, 1.2, 0.32, 1.2, roof2, 0.14, 2);
+  sFace(0, 4.72, 1.02, 0.62, 0.62, cream, 20), sFace(0, 4.72, 1.03, 0.47, 0.47, "c9ecf7", 20), sBox(0, 4.27, 1.04, 0.07, 0.9, 0.04, cream, 0.02), sBox(0, 4.685, 1.04, 0.9, 0.07, 0.04, cream, 0.02);
+  /* 아치 문 */
+  sBox(0, 0.1, 1.05, 1.72, 1.95, 0.24, cream, 0.08), sFace(0, 1.95, 1.172, 0.86, 0.86, cream, 16, 0, 3.14159), sBox(0, 0.15, 1.1, 1.36, 1.85, 0.24, wd, 0.05), sFace(0, 1.95, 1.222, 0.68, 0.68, wd, 16, 0, 3.14159);
+  sFace(0, 1.95, 1.232, 0.36, 0.36, "ffe9a8", 14, 0, 3.14159), sBall(0.45, 1.2, 1.28, 0.08, 0.08, 0.08, "ffd76a", 8, 6);
+  sBox(0, 0, 1.6, 2.1, 0.17, 1.1, "efe3d3", 0.08, 2), sBall(0, 3.02, 1.35, 1.35, 0.3, 0.62, roof, 16, 8);
+  const win = (x, y, z, w, h, sd) => { const d = 0.16; if (sd) sBox(x, y - 0.12, z, d, h + 0.24, w + 0.24, cream, 0.07), sBox(x + sd * 0.03, y, z, d, h, w, "bfe8f7", 0.05), sBox(x + sd * 0.07, y, z, d, h, 0.08, cream, 0.03), sBox(x + sd * 0.07, y + h / 2 - 0.04, z, d, 0.08, w, cream, 0.03); else sBox(x, y - 0.12, z, w + 0.24, h + 0.24, d, cream, 0.07), sBox(x, y, z + 0.03, w, h, d, "bfe8f7", 0.05), sBox(x, y, z + 0.06, 0.08, h, d, cream, 0.03), sBox(x, y + h / 2 - 0.04, z + 0.06, w, 0.08, d, cream, 0.03); };
+  for (const s of [-1, 1]) {
+    const x = s * 2.59;
+    win(x, 1.13, 1.04, 1.62, 1.5, 0);
+    for (const z of [-3.4, -0.6]) win(s * 4.02, 1.18, z, 1.36, 1.42, s);
+    sBox(x, 0.72, 1.32, 2.05, 0.32, 0.44, "e8b48c", 0.12, 2);
+    for (let i = -3; i <= 3; i++) sBall(x + i * 0.27, 1.06 + (i & 1) * 0.05, 1.36, 0.17, 0.15, 0.17, i % 2 ? "ff9fb0" : "8fd07a", 8, 6);
+    /* 길가 덤불과 꽃 */
+    for (let i = 0; i < 14; i++) {
+      const z = 2.8 + i * 1.1, bx = s * (2.2 + R() * 0.45);
+      sBall(bx, 0.16, z, 0.66, 0.46, 0.6, i % 2 ? "86ca6e" : "94d47b", z > 6 ? 12 : 9, z > 6 ? 7 : 5, 0.8), sBall(bx + s * 0.42, 0.14, z + 0.42, 0.44, 0.34, 0.42, "9fdb86", z > 6 ? 10 : 7, z > 6 ? 6 : 4, 0.8);
+      for (let j = 0; j < 4; j++) {
+        const u = s * (1.36 + R() * 0.4), v = z + R(), h = 0.26 + R() * 0.34, c = ["ff93a6", "ffd06b", "fffaf0", "cfa8ff"][i % 4];
+        sCyl(u, 0, v, 0.02, 0.016, h, "7dbf63", 4, 0);
+        if (z > 5) { for (let k = 0; k < 5; k++) sBall(u + Math.cos(k * 1.2566) * 0.075, h + 0.05, v + Math.sin(k * 1.2566) * 0.075, 0.068, 0.055, 0.068, c, 5, 3); sBall(u, h + 0.08, v, 0.05, 0.045, 0.05, c == "ffd06b" ? "ff9f5c" : "ffd76a", 5, 3); }
+        else sBall(u, h + 0.06, v, 0.13, 0.09, 0.13, c, 7, 4), sBall(u, h + 0.13, v, 0.05, 0.04, 0.05, "ffd76a", 5, 3);
+      }
     }
   }
-}
-for (let i = 0; i < 30; i++) for (let j = -2; j <= 2; j++) box(j * 0.44, 0, 2.24 + i * 0.48, 0.44, 0.035, 0.48, STG.path[Math.floor(R() * 3)]);
-function smallTree(x, z, h, seedN) {
-  let sd = seedN * 9301 + 49297;
-  const r2 = () => (sd = (sd * 9301 + 49297) % 233280) / 233280, V = 1, BARK = ["6b4a2b", "5e4025", "7a5532"], LEAF = ["3f8a3a", "4f9a3c", "5fae48", "478f3f", "6bb84e"];
-  for (let y = 0; y < h; y += 0.8) box(x, y, z, 0.8, 0.8, 0.8, BARK[Math.floor(r2() * 3)]);
-  for (const [dx, dz] of [[0.55, 0], [-0.55, 0], [0, 0.55], [0, -0.55]]) box(x + dx, 0, z + dz, 0.4, 0.35 + r2() * 0.2, 0.4, BARK[1]);
-  const cy = h + 0.3, rx = 2 + r2() * 0.5, ry = 1.6 + r2() * 0.4, rz = 2 + r2() * 0.5;
-  for (let a = -rx; a <= rx; a += V) for (let b = -ry; b <= ry; b += V) for (let c = -rz; c <= rz; c += V) {
-    const d = a * a / (rx * rx) + b * b / (ry * ry) + c * c / (rz * rz);
-    d > 1.05 || d < 0.3 || d > 0.8 && r2() < 0.15 || box(x + a, cy + b, z + c, V, V, V, LEAF[Math.floor(r2() * LEAF.length)]);
+  /* 나무: 둥근 잎 뭉치, 넷에 하나는 키 큰 물방울 나무 */
+  for (let i = 0; i < 76; i++) {
+    const t = i * 2.4, r = 10 + R() * 14, x = Math.sin(t) * r, z = Math.cos(t) * r, h = 2.4 + R() * 2.6;
+    if (z > 0 && Math.abs(x) < 6.4 || i == 22) continue;
+    TREES.push([i, x, z, h]), sDisc(x, 0.017, z, 2.1, 1.8, "93cb6c", 14);
+    const near = z > -2 && r < 17, N = near ? 12 : 9, M = near ? 7 : 5;
+    const c = ["7fc76c", "90d27c", "74bb66", "9cda86"][i % 4], c2 = ["93d47f", "a3de90", "88cb79", "aee49a"][i % 4], k = 0.85 + R() * 0.3;
+    if (i % 4 == 3) { sCyl(x, 0, z, 0.3, 0.22, h * 0.6, "a9795a", 8, 0); for (const [y, q] of [[0, 1.7], [1.3, 1.4], [2.5, 1.02], [3.5, 0.62]]) sBall(x, h * 0.6 + 0.7 + y * k, z, q * k, q * 0.85 * k, q * k, y > 1 ? c2 : c, N, M, 0.78); }
+    else { sCyl(x, 0, z, 0.36, 0.26, h, "a9795a", 8, 0), sBall(x, h + 0.9, z, 2.05 * k, 1.75 * k, 2.05 * k, c, N, M, 0.74); for (const [a, b, d, q] of [[-1.15, 0.45, 0.5, 1.25], [1.2, 0.35, 0.35, 1.2], [0.15, 1.5, 0.2, 1.3], [0.1, 0.5, 1.15, 1.2]]) sBall(x + a * k, h + b + 0.5, z + d * k, q * k, q * 0.92 * k, q * k, c2, N, M, 0.76); }
   }
-  for (let n = 0; n < 3; n++) {
-    const a = (r2() - 0.5) * rx * 1.4, c = (r2() - 0.5) * rz * 1.4;
-    box(x + a, cy + ry * 0.6, z + c, V, V, V, "7cc35a");
-  }
+  /* 우체통, 벤치, 밥그릇 */
+  sCyl(MAIL[0], 0, MAIL[1], 0.06, 0.055, 0.95, "d9a77c", 10, 0), sBox(MAIL[0], 0.92, MAIL[1], 0.42, 0.42, 0.58, "ff8c7c", 0.19, 4), sBox(MAIL[0] - 0.05, 1.1, MAIL[1] + 0.285, 0.2, 0.05, 0.03, "fff6e6", 0.015), sBox(MAIL[0] + 0.22, 1.05, MAIL[1] - 0.1, 0.04, 0.3, 0.09, "ffd76a", 0.02);
+  sBox(BENCH[0], 0.4, BENCH[1], 0.58, 0.12, 1.55, "e0b083", 0.06, 2), sBox(BENCH[0] - 0.24, 0.56, BENCH[1], 0.1, 0.42, 1.55, "e0b083", 0.05, 2);
+  for (const dz of [-0.58, 0.58]) for (const dx of [-0.2, 0.2]) sCyl(BENCH[0] + dx, 0, BENCH[1] + dz, 0.045, 0.045, 0.42, "c08d63", 8, 0);
+  sCyl(BOWL[0], 0, BOWL[1], 0.3, 0.25, 0.17, "6fb4ea", 18, 1), sDisc(BOWL[0], 0.172, BOWL[1], 0.21, 0.21, "4f93cc", 18);
 }
-const TREES = [];
-for (let i = 0; i < 76; i++) {
-  let t = i * 2.4, r = 10 + R() * 14, x = Math.sin(t) * r, z = Math.cos(t) * r, h = 3 + R() * 4;
-  z > 0 && Math.abs(x) < 6 || i != 22 && (TREES.push([i, x, z, h]), smallTree(x, z, h, i), box(x, 8e-3, z, 3, 5e-3, 3, "609638"));
-}
-const MAIL = [1.5, 11], BENCH = [-1.6, 8.2], BOWL = [-0.95, 11];
-box(MAIL[0], 0, MAIL[1], 0.12, 0.95, 0.12, "754029");
-box(MAIL[0], 0.95, MAIL[1], 0.38, 0.32, 0.55, "c0392b");
-box(MAIL[0], 1.27, MAIL[1], 0.38, 0.06, 0.55, "a93226");
-box(MAIL[0] + 0.22, 1.05, MAIL[1] - 0.1, 0.04, 0.3, 0.08, "f1c40f");
-box(BENCH[0], 0.42, BENCH[1], 0.55, 0.09, 1.5, "b07a4a");
-for (const dz of [-0.6, 0.6]) for (const dx of [-0.2, 0.2]) box(BENCH[0] + dx, 0, BENCH[1] + dz, 0.08, 0.42, 0.08, "754029");
-box(BENCH[0] - 0.24, 0.51, BENCH[1], 0.08, 0.5, 1.5, "a06a3a");
-box(BENCH[0] - 0.24, 0.85, BENCH[1], 0.1, 0.08, 1.55, "8a5a30");
-box(BOWL[0], 0, BOWL[1], 0.5, 0.16, 0.5, "3d7ec9");
-box(BOWL[0], 0.16, BOWL[1], 0.42, 0.01, 0.42, "2a5f9e");
 const cloudStart = data.length;
-SHADE = [0.98, 1, 0.99, 0.97, 0.95, 1.04];
-for (let i = 0; i < 42; i++) {
-  let x = R() * 80 - 40, z = R() * 80 - 40;
-  box(x, 10, z, 6.4, 0.56, 2.4, "ffffff"), box(x + 0.8, 10.56, z, 3.2, 0.8, 2.4, "ffffff");
+for (let i = 0; i < 26; i++) {
+  const x = R() * 80 - 40, z = R() * 80 - 40, k = 0.8 + R() * 0.6, st = data.length;
+  for (const [a, b, d, q] of [[0, 0, 0, 1.5], [-1.6, -0.2, 0.1, 1.05], [1.6, -0.15, -0.1, 1.15], [0.7, 0.55, 0.1, 1.1], [-0.75, 0.4, -0.1, 0.95], [2.6, -0.4, 0, 0.7], [-2.5, -0.4, 0, 0.65]]) sBall(x + a * k, 10.6 + b * k, z + d * k, q * k, q * 0.62 * k, q * 0.8 * k, "ffffff", 9, 5, 0.95);
+  for (let j = st; j < data.length; j += 6) for (let q = 3; q < 6; q++) data[j + q] = 0.8 + data[j + q] * 0.2;
 }
 SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
 let cloudX = 0;
@@ -717,19 +752,16 @@ for (let sx of [-0.3, 0.3]) for (let sz of [-0.45, 0.45]) DOG.leg(sx, sz);
 SHADE = [0.96, 1, 0.97, 0.94, 0.92, 1.03];
 const bflyStart = data.length, BOX = 216;
 box(0, -0.03, 0, 0.07, 0.07, 0.4, "5c4a22");
-box(-0.21, 0, 0.07, 0.36, 0.015, 0.3, "ffffff");
-box(-0.17, 0, -0.14, 0.28, 0.015, 0.22, "ffffff");
-box(0.21, 0, 0.07, 0.36, 0.015, 0.3, "ffffff");
-box(0.17, 0, -0.14, 0.28, 0.015, 0.22, "ffffff");
+for (const [x, z, a, b] of [[-0.22, 0.08, 0.2, 0.17], [-0.17, -0.13, 0.15, 0.12], [0.22, 0.08, 0.2, 0.17], [0.17, -0.13, 0.15, 0.12]]) sDisc(x, 0, z, a, b, "ffffff", 12);
 SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
 let bfly = { x: 1.45, y: 0.9, z: 5.2, yaw: -0.7, flap: 0, t0: null, gone: !1 };
 const winStart = data.length;
 for (const sx of [-1, 1]) box(sx * 2.59, 1.13, 1.26, 1.62, 1.5, 0.03, "ffd36b");
 for (const sx of [-1, 1]) for (const z of [-3.4, -0.6]) box(sx * 4.13, 1.18, z, 0.03, 1.42, 1.36, "ffd36b");
 for (const sx of [-1, 1])
-  box(sx * 2.59, 1.13, 1.3, 0.1, 1.5, 0.04, "5a3a20"), box(sx * 2.59, 1.83, 1.3, 1.62, 0.1, 0.04, "5a3a20");
+  box(sx * 2.59, 1.13, 1.3, 0.1, 1.5, 0.04, "fff6e6"), box(sx * 2.59, 1.83, 1.3, 1.62, 0.1, 0.04, "fff6e6");
 for (const sx of [-1, 1]) for (const z of [-3.4, -0.6])
-  box(sx * 4.17, 1.18, z, 0.04, 1.42, 0.1, "5a3a20"), box(sx * 4.17, 1.84, z, 0.04, 0.1, 1.36, "5a3a20");
+  box(sx * 4.17, 1.18, z, 0.04, 1.42, 0.1, "fff6e6"), box(sx * 4.17, 1.84, z, 0.04, 0.1, 1.36, "fff6e6");
 const winEnd = data.length;
 const smokeStart = data.length;
 box(0, -0.05, 0, 0.55, 0.1, 0.38, "b8b8b8");
@@ -741,24 +773,18 @@ const isXmas = () => {
   const d = /* @__PURE__ */ new Date(), m = d.getMonth() + 1, dd = d.getDate();
   return m == 12 || m == 1 && dd <= 6;
 };
-const candleStart = data.length, CANDLE = 432;
+function sCandle(x, z) { const k = LOWD; sGrid(8, 1, (i, j) => { const a = i / 8 * 6.28318; return [x + Math.cos(a) * 0.08, j * 0.34, z + Math.sin(a) * 0.08, ...sLit("fff3df", Math.cos(a), 0, Math.sin(a))]; }), sDisc(x, 0.34, z, 0.08, 0.08, "fffaf0", 8), sGrid(6, 4, (i, j) => { const a = i / 6 * 6.28318, b = j / 4 * 3.14159, q = Math.sin(b) * 0.045 * (1.2 - j / 4 * 0.6); return [x + Math.cos(a) * q, 0.42 - Math.cos(b) * 0.08, z + Math.sin(a) * q, 1, 0.8, 0.32]; }); }
+const candleStart = data.length, CANDLE = 1296;
 for (let i = 0; i < 20; i++) {
   const x = (i % 2 ? 1 : -1) * 1.18, z = 3.2 + Math.floor(i / 2) * 1.05;
-  box(x, 0, z, 0.14, 0.34, 0.14, "f6ead2"), box(x, 0.34, z, 0.08, 0.14, 0.08, "ffc93c");
+  sCandle(x, z);
 }
 const kibbleStart = data.length;
-box(BOWL[0], 0, BOWL[1], 0.38, 0.14, 0.38, "b5763a");
-box(BOWL[0] + 0.05, 0.1, BOWL[1] - 0.04, 0.2, 0.06, 0.2, "9c5f2c");
+for (let i = 0; i < 9; i++) sBall(BOWL[0] + Math.cos(i * 2.4) * i * 0.016, 0.11 + (i < 4) * 0.03, BOWL[1] + Math.sin(i * 2.4) * i * 0.016, 0.055, 0.04, 0.055, i % 2 ? "c98f5c" : "b98050", 6, 4);
 const kibbleEnd = data.length;
 const ballStart = data.length;
 SHADE = [0.9, 1, 0.95, 0.86, 0.8, 1.05];
-{
-  const h = 0.045714285714285714;
-  for (let k = 0; k < 7; k++) {
-    const yc = -0.16 + h * (k + 0.5), w = 2 * Math.sqrt(Math.max(0, 0.16 * 0.16 - yc * yc)) * 1.05;
-    box(0, -0.16 + h * k, 0, w, h + 2e-3, w * 0.62, CAT ? "ff8fb4" : "ffe640"), box(0, -0.16 + h * k, 0, w * 0.62, h + 2e-3, w, CAT ? "ff8fb4" : "ffe640"), box(0, -0.16 + h * k, 0, w * 0.86, h + 2e-3, w * 0.86, CAT ? "ff8fb4" : "ffe640");
-  }
-}
+sBall(0, 0, 0, 0.17, 0.17, 0.17, CAT ? "ff8fb4" : "ffe04d", 16, 10, 0.85), sGrid(16, 1, (i, j) => { const a = i / 16 * 6.28318; return [Math.cos(a) * 0.172, (j - 0.5) * 0.03 + Math.sin(a * 2) * 0.05, Math.sin(a) * 0.172, ...sLit("ffffff", Math.cos(a), 0, Math.sin(a))]; });
 SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
 const ballEnd = data.length;
 const shadeStart = data.length, SHN = 5;
@@ -769,8 +795,8 @@ const bgFade = (x, y) => g.uniform2f(g.getUniformLocation(p, "bgf"), x, y);
 /* 발밑 그림자(k=1)와 뒤쪽 빛(k=0): 몇 겹을 옅게 겹쳐 가장자리가 부드러움 */
 function stageFx(k, x, y, z, yaw, s, al) {
   const u = (n) => g.getUniformLocation(p, n);
-  g.enable(g.BLEND), g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA), g.depthMask(!1), g.uniform1f(u("al"), al), g.uniform1f(u("nz"), 0), g.uniform1f(u("scl"), s), g.uniform3f(u("loc"), 0, 0, 0), g.uniform3f(u("tint"), 1, 1, 1), g.uniform1f(u("rl"), 0), g.uniform1f(u("pt"), 0), g.uniform4f(u("off"), x, y, z, yaw);
-  k ? g.drawArrays(g.TRIANGLES, shadeStart / 6, SHN * 84) : g.drawArrays(g.TRIANGLES, glowStart / 6, GLN * 84);
+  g.enable(g.BLEND), g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA), g.depthMask(!1), g.uniform1f(u("al"), Math.min(0.62, al * (k ? 4.6 : 6))), g.uniform1f(u("nz"), k ? -8 : -9), g.uniform1f(u("scl"), s), g.uniform3f(u("loc"), 0, 0, 0), g.uniform3f(u("tint"), 1, 1, 1), g.uniform1f(u("rl"), 0), g.uniform1f(u("pt"), 0), g.uniform4f(u("off"), x, y, z, yaw);
+  k ? g.drawArrays(g.TRIANGLES, shadeStart / 6, 84) : g.drawArrays(g.TRIANGLES, glowStart / 6, 84);
   g.depthMask(!0), g.disable(g.BLEND), g.uniform1f(u("al"), 1), g.uniform1f(u("nz"), 0.25), g.uniform1f(u("scl"), 1);
 }
 if (g) {
@@ -1017,7 +1043,7 @@ function draw(t) {
     else if (dirty) {
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT), g.useProgram(p), bindMain(MAINBUF), g.uniform1f(g.getUniformLocation(p, "cyy"), CY), g.uniform1f(g.getUniformLocation(p, "scl"), 1), g.uniform1f(g.getUniformLocation(p, "al"), 1), g.uniform2f(g.getUniformLocation(p, "fg"), 19, 64), g.uniform4f(g.getUniformLocation(p, "cam"), X, Z, A, B), g.uniform3f(g.getUniformLocation(p, "tint"), ...SKY.tint), g.uniform3f(g.getUniformLocation(p, "fogc"), ...SKY.fog);
       const uo = g.getUniformLocation(p, "off"), un = g.getUniformLocation(p, "nz");
-      g.uniform1f(un, 1), g.uniform4f(uo, 0, 0, 0, 0), bgFade(...STG.fade), g.drawArrays(g.TRIANGLES, 0, cloudStart / 6), g.uniform1f(un, 0.15);
+      g.uniform1f(un, -1), g.uniform4f(uo, 0, 0, 0, 0), bgFade(...STG.fade), g.drawArrays(g.TRIANGLES, 0, cloudStart / 6), g.uniform1f(un, 0);
       for (const k of [0, -80])
         g.uniform4f(uo, cloudX + k, 0, 0, 0), g.drawArrays(g.TRIANGLES, cloudStart / 6, (dogStart - cloudStart) / 6);
       g.uniform1f(un, 1);
@@ -1322,7 +1348,7 @@ async function refresh(type) {
 function render(type) {
   const grid = $(type + "Grid"), list = items[type];
   if ($(type + "Count").textContent = list.length + "/" + MAX[type], $(type + "Add").disabled = list.length >= MAX[type], grid.querySelectorAll("img").forEach((i) => URL.revokeObjectURL(i.src)), grid.innerHTML = "", !list.length) {
-    grid.innerHTML = '<div class=empty style="grid-column:1/-1">아직 ' + (type == "photo" ? "사진" : "영상") + '이 없어요.<br>오른쪽 위 "+ 추가"를 눌러 주세요.</div>';
+    grid.innerHTML = '<div class=empty style="grid-column:1/-1">아직 ' + (type == "photo" ? "사진" : "영상") + '이 없어요.<br>아래 "+ 추가"를 눌러 주세요.</div>';
     return;
   }
   list.forEach((it, i) => {
@@ -2247,16 +2273,16 @@ setInterval(() => {
 }
 function drawExtras(uo, un, ul) {
   const ut = g.getUniformLocation(p, "tint");
-  g.uniform3f(ul, 0, 0, 0), g.uniform4f(uo, 0, 0, 0, 0), SKY.night && (g.uniform3f(ut, 0.58, 0.55, 0.5), g.uniform1f(un, 0.1), g.drawArrays(g.TRIANGLES, winStart / 6, (winEnd - winStart) / 6));
+  g.uniform3f(ul, 0, 0, 0), g.uniform4f(uo, 0, 0, 0, 0), SKY.night && (g.uniform3f(ut, 0.58, 0.55, 0.5), g.uniform1f(un, 0), g.drawArrays(g.TRIANGLES, winStart / 6, (winEnd - winStart) / 6));
   const nc = candleCount();
   if (nc) {
-    g.uniform3f(ut, ...SKY.tint), g.uniform1f(un, 0.3);
+    g.uniform3f(ut, ...SKY.tint), g.uniform1f(un, 0);
     for (let i = 0; i < nc; i++)
-      g.drawArrays(g.TRIANGLES, (candleStart + i * CANDLE) / 6, 216 / 6), g.uniform3f(ut, 1.2, 1.15, 1), g.drawArrays(g.TRIANGLES, (candleStart + i * CANDLE + 216) / 6, 216 / 6), g.uniform3f(ut, ...SKY.tint);
+      g.drawArrays(g.TRIANGLES, (candleStart + i * CANDLE) / 6, 432 / 6), g.uniform3f(ut, 1.2, 1.15, 1), g.drawArrays(g.TRIANGLES, (candleStart + i * CANDLE + 432) / 6, 864 / 6), g.uniform3f(ut, ...SKY.tint);
   }
-  g.uniform3f(ut, ...SKY.tint), g.uniform1f(un, 0.6), g.uniform4f(uo, 0, -0.13 + Math.min(10, snacks()) * 0.013, 0, 0), g.drawArrays(g.TRIANGLES, kibbleStart / 6, (kibbleEnd - kibbleStart) / 6);
+  g.uniform3f(ut, ...SKY.tint), g.uniform1f(un, 0), g.uniform4f(uo, 0, -0.13 + Math.min(10, snacks()) * 0.013, 0, 0), g.drawArrays(g.TRIANGLES, kibbleStart / 6, (kibbleEnd - kibbleStart) / 6);
   const bp = mouthBall() || ballPos;
-  bp && (g.uniform1f(un, 0.2), g.uniform3f(ut, 1.08, 1.05, 0.95), g.uniform4f(uo, ...bp, 0), g.drawArrays(g.TRIANGLES, ballStart / 6, (ballEnd - ballStart) / 6)), g.uniform3f(ut, ...SKY.tint), g.uniform4f(uo, 0, 0, 0, 0), g.uniform1f(un, 1);
+  bp && (g.uniform1f(un, 0), g.uniform3f(ut, 1.08, 1.05, 0.95), g.uniform4f(uo, ...bp, 0), g.drawArrays(g.TRIANGLES, ballStart / 6, (ballEnd - ballStart) / 6)), g.uniform3f(ut, ...SKY.tint), g.uniform4f(uo, 0, 0, 0, 0), g.uniform1f(un, 0);
 }
 let houseTab = "frames";
 document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
@@ -2379,133 +2405,95 @@ function roomBuild() {
   let q = 71;
   const r = () => (q = q * 48271 % 2147483647) / 2147483647, pk = (a) => a[r() * a.length | 0];
   P.room = part(() => {
-    for (let i = 0; i < 14; i++) {
-      let z = -L;
-      const x = -W + (i + 0.5) * W * 2 / 14;
-      for (; z < L; ) {
-        const l = Math.min(L - z, 1.2 + r() * 1.6);
-        box(x, -0.1, z + l / 2, W * 2 / 14 - 0.015, 0.1, l - 0.015, pk(STG.floor)), z += l;
-      }
-    }
-    box(0, -0.14, 0, W * 2, 0.05, L * 2, "7a5230");
+    SHADE = [0.88, 0.98, 0.93, 0.9, 0.96, 1.03];
+    const glow = (f) => { const a = data.length; f(); for (let i = a; i < data.length; i += 6) data[i + 3] = Math.min(1, data[i + 3] * 0.25 + 0.76), data[i + 4] = Math.min(1, data[i + 4] * 0.25 + 0.7), data[i + 5] = Math.min(1, data[i + 5] * 0.25 + 0.56); };
+    const cr = "fff7ea", wd = "e3b88d", w2 = "d3a274", S = (...a) => sBox(...a);
+    box(0, -0.1, 0, W * 2, 0.1, L * 2, STG.floor[1]);
     const wl = (x, y, z, w, h, d) => box(x, y, z, w, h, d, STG.room);
-    wl(0, 0, -L - 0.1, W * 2 + 0.4, H, 0.2), wl(-W - 0.1, 0, 0, 0.2, H, L * 2), box(0, H, 0, W * 2 + 0.4, 0.15, L * 2 + 0.4, "e9d6b4"), wl(W + 0.1, 0, 0, 0.2, 1.35, L * 2), wl(W + 0.1, 2.95, 0, 0.2, H - 2.95, L * 2), wl(W + 0.1, 1.35, -3.15, 0.2, 1.6, 2.5), wl(W + 0.1, 1.35, 2.7, 0.2, 1.6, 3.4), wl(-2.85, 0, L + 0.1, 4.3, H, 0.2), wl(2.85, 0, L + 0.1, 4.3, H, 0.2), wl(0, 2.45, L + 0.1, 1.5, H - 2.45, 0.2);
-    for (const x of [-1.5, 1.5]) ;
-    for (let i = 0; i < 5; i++) box(0, H - 0.22, -L + 0.9 + i * 1.8, W * 2, 0.22, 0.24, "8a5a34");
-    for (const y of [0, 0.98]) {
-      const h = y ? 0.08 : 0.2, c = y ? "a8713f" : "8a5a34";
-      box(0, y, -L + 0.03, W * 2, h, 0.06, c), box(-W + 0.03, y, 0, 0.06, h, L * 2, c), box(W - 0.03, y, 0, 0.06, h, L * 2, c);
-      for (const s of [-1, 1]) box(s * 2.9, y, L - 0.03, 4.2, h, 0.06, c);
+    wl(0, 0, -L - 0.1, W * 2 + 0.4, H, 0.2), wl(-W - 0.1, 0, 0, 0.2, H, L * 2), box(0, H, 0, W * 2 + 0.4, 0.15, L * 2 + 0.4, "fff3e2"), wl(W + 0.1, 0, 0, 0.2, 1.35, L * 2), wl(W + 0.1, 2.95, 0, 0.2, H - 2.95, L * 2), wl(W + 0.1, 1.35, -3.15, 0.2, 1.6, 2.5), wl(W + 0.1, 1.35, 2.7, 0.2, 1.6, 3.4), wl(-2.85, 0, L + 0.1, 4.3, H, 0.2), wl(2.85, 0, L + 0.1, 4.3, H, 0.2), wl(0, 2.45, L + 0.1, 1.5, H - 2.45, 0.2);
+    /* 벽 아래 흰 판과 둥근 띠 */
+    for (const [y, h, c, t] of [[0, 0.9, cr, 0.03], [0, 0.17, "ffffff", 0.07], [0.87, 0.1, "ffffff", 0.08]]) {
+      box(0, y, -L + t / 2, W * 2, h, t, c), box(-W + t / 2, y, 0, t, h, L * 2, c), box(W - t / 2, y, 0, t, h, L * 2, c);
+      for (const s of [-1, 1]) box(s * 2.9, y, L - t / 2, 4.2, h, t, c);
     }
-    for (let i = 0; i < 20; i++) {
-      const x = -W + 0.25 + i * 0.5;
-      box(x, 0.2, -L + 0.015, 0.44, 0.78, 0.03, i % 2 ? "dcb98a" : "e3c296");
-    }
-    for (let i = 0; i < 17; i++) {
-      const z = -L + 0.3 + i * 0.52;
-      box(-W + 0.015, 0.2, z, 0.03, 0.78, 0.46, i % 2 ? "dcb98a" : "e3c296"), box(W - 0.015, 0.2, z, 0.03, 0.78, 0.46, i % 2 ? "dcb98a" : "e3c296");
-    }
-    for (const [w, d, c, y] of [[4.6, 3.5, "b8413a", 0.012], [4.2, 3.1, "f3e2c2", 0.018], [3.7, 2.6, "c9524a", 0.024], [2.4, 1.5, "f3e2c2", 0.03]]) box(-0.2, 0, 0.35, w, y, d, c);
-    for (let i = 0; i < 9; i++) for (const s of [-1, 1]) box(-0.2 + (i - 4) * 0.42, 0, 0.35 + s * 1.05, 0.2, 0.034, 0.2, "f3e2c2");
-    const BR = ["a8553f", "9a4a36", "b5624a", "8f4331"];
-    for (let y = 0; y < 13; y++) for (let i = 0; i < 9; i++) {
-      const x = -1.2 + i * 0.3 + (y % 2, 0);
-      y < 8 && Math.abs(x) < 0.74 || y >= 13 || box(x, y * 0.13, -L + 0.36, 0.285, 0.118, 0.7, BR[(i * 3 + y * 5 + i * y % 4) % 4]);
-    }
-    box(0, 0, -L + 0.36, 2.6, 1.62, 0.62, "6b3527"), box(0, 0.02, -L + 0.42, 1.42, 1.02, 0.62, "2a1a14"), box(0, 0, -L + 0.72, 1.42, 0.06, 0.5, "4a3a34"), box(0, 1.69, -L + 0.4, 3, 0.16, 0.95, "7a4a28"), box(0, 1.62, -L + 0.38, 2.8, 0.07, 0.85, "8f5a34");
-    for (let y = 0; y < 17; y++) for (let i = 0; i < 6; i++) box(-0.75 + i * 0.3 + (y % 2 ? 0.07 : -0.07), 1.85 + y * 0.125, -L + 0.16, 0.285, 0.113, 0.3, BR[(i * 5 + y * 3) % 4]);
-    box(0, 1.85, -L + 0.12, 1.86, 2.1, 0.2, "6b3527");
-    for (const [x, rr] of [[-0.28, 0.1], [0.2, -0.1], [-0.02, 0]]) box(x, 0.06 + Math.abs(rr), -L + 0.6, 0.62, 0.14, 0.16, "6a4528");
-    for (const s of [-1, 1])
-      box(s * 1.3, 1.85, -L + 0.4, 0.09, 0.26, 0.09, "f5efe0"), box(s * 1.3, 2.11, -L + 0.4, 0.03, 0.05, 0.03, "3a2a20");
-    if (xm) {
-      for (const [x, c] of [[-0.85, "d23b36"], [-0.3, "2f8f4f"], [0.3, "d23b36"], [0.85, "2f8f4f"]])
-        box(x, 1.2, -L + 0.92, 0.2, 0.42, 0.07, c), box(x + 0.07, 1.12, -L + 0.94, 0.3, 0.16, 0.09, c), box(x, 1.56, -L + 0.92, 0.24, 0.12, 0.09, "ffffff");
-      for (let i = 0; i < 11; i++) box(-1.35 + i * 0.27, 1.62 + Math.abs(i - 5) * 0.012 - 0.05, -L + 0.9, 0.3, 0.14, 0.13, i % 2 ? "2f7a3a" : "3f9048");
-    }
-    box(-3.95, 0, -L + 0.3, 1.9, 2.7, 0.12, "7a4a28");
-    for (const x of [-4.86, -3.04]) box(x, 0, -L + 0.3, 0.09, 2.7, 0.55, "8f5a34");
-    for (let k = 0; k < 6; k++) box(-3.95, k * 0.52, -L + 0.3, 1.85, 0.07, 0.55, "8f5a34");
+    for (let i = 0; i < 3; i++) S(0, H - 0.2, -L + 1.6 + i * 2.8, W * 2, 0.2, 0.26, "ffffff", 0.09);
+    /* 깔개 */
+    for (const [a, b, c, y] of [[2.55, 1.95, STG.rug[0], 0.012], [2.3, 1.74, STG.rug[1], 0.018], [2.1, 1.57, STG.rug[0], 0.024], [1.5, 1.08, STG.rug[2], 0.03]]) sDisc(-0.2, y, 0.35, a, b, c, 36);
+    /* 벽난로: 둥근 아치 */
+    S(0, 0, -L + 0.36, 2.8, 1.7, 0.66, cr, 0.14, 2), S(0, 1.78, -L + 0.16, 1.95, 2.3, 0.36, cr, 0.1, 2), S(0, 1.66, -L + 0.44, 3.15, 0.17, 0.96, wd, 0.08, 2);
+    S(0, 0, -L + 0.66, 1.62, 0.72, 0.09, "ffffff", 0.03), sFace(0, 0.68, -L + 0.704, 0.81, 0.72, "ffffff", 20, 0, 3.14159);
+    S(0, 0, -L + 0.68, 1.34, 0.7, 0.09, "7a5a55", 0.02), sFace(0, 0.68, -L + 0.726, 0.67, 0.58, "7a5a55", 20, 0, 3.14159);
+    S(0, 0, -L + 0.95, 2.3, 0.08, 0.7, "f0dfcc", 0.04, 2);
+    for (const [x, y, t] of [[-0.24, 0.1, 0.1], [0.24, 0.1, -0.1], [0, 0.2, 0]]) S(x, y, -L + 0.84, 0.56, 0.14, 0.15, "c08d63", 0.07, 2, t);
+    for (const s of [-1, 1]) sCyl(s * 1.3, 1.83, -L + 0.5, 0.055, 0.05, 0.26, "ffffff", 10), sBall(s * 1.3, 2.13, -L + 0.5, 0.03, 0.05, 0.03, "ffc766", 8, 6);
+    /* 책장 */
+    S(-3.95, 0, -L + 0.2, 1.95, 2.75, 0.14, w2, 0.05);
+    for (const x of [-4.88, -3.02]) S(x, 0, -L + 0.32, 0.11, 2.78, 0.58, wd, 0.05);
+    for (let k = 0; k < 6; k++) S(-3.95, k * 0.52, -L + 0.32, 1.86, 0.09, 0.57, wd, 0.04);
     for (let k = 0; k < 5; k++) {
       let x = -4.78;
-      for (; x < -3.2; ) {
-        const w = 0.07 + r() * 0.09, h = 0.27 + r() * 0.14;
-        if (r() < 0.12) {
-          x += 0.16;
-          continue;
-        }
-        box(x + w / 2, k * 0.52 + 0.07, -L + 0.34, w - 8e-3, h, 0.34, pk(["c9463d", "2f6fb0", "3f8f5a", "e0b040", "7a5aa8", "d9d2c2", "c9743a", "3a4a66"])), x += w;
-      }
+      for (; x < -3.22; ) { const w = 0.09 + r() * 0.08, h = 0.26 + r() * 0.13; if (r() < 0.16) { x += 0.15; continue; } S(x + w / 2, k * 0.52 + 0.09, -L + 0.36, w - 0.01, h, 0.32, pk(["ff9f93", "8fc1ec", "9ad9b4", "ffd584", "c6aeea", "fff1dc", "ffbb8a"]), 0.03); x += w; }
     }
-    box(-3.6, 2.67, -L + 0.3, 0.3, 0.26, 0.24, "e8d8b8");
-    for (let i = 0; i < 6; i++) box(-3.6 + (r() - 0.5) * 0.36, 2.9 + r() * 0.18, -L + 0.3 + (r() - 0.5) * 0.3, 0.16, 0.2, 0.16, pk(["4c8a3c", "5a9c48"]));
-    box(-W + 0.38, 0, -1.15, 0.7, 0.62, 2.6, "8f5a34"), box(-W + 0.75, 0.08, -1.15, 0.03, 0.46, 2.4, "a87046");
-    for (const z of [-1.75, -0.55]) box(-W + 0.78, 0.28, z, 0.03, 0.05, 0.2, "e8c15a");
-    box(-W + 0.3, 0.62, -1.15, 0.34, 0.08, 0.7, "2b2d31"), box(-W + 0.24, 0.72, -1.15, 0.12, 1.24, 2.08, "17181b"), box(-W + 0.62, 0.62, 0, 0.22, 0.2, 0.16, "d9d2c2"), box(-W + 0.62, 0.62, -2.2, 0.18, 0.3, 0.18, "c9743a");
-    const S = "5f86a8", S2 = "6f97b9";
-    box(W - 0.62, 0.12, -0.4, 1.1, 0.34, 3, S), box(W - 0.24, 0.12, -0.4, 0.36, 1.05, 3, S);
-    for (const s of [-1, 1]) box(W - 0.62, 0.12, -0.4 + s * 1.42, 1.15, 0.62, 0.28, S);
-    for (const s of [-1, 0, 1]) box(W - 0.72, 0.46, -0.4 + s * 0.86, 0.86, 0.14, 0.83, S2);
-    box(W - 0.52, 0.6, -1.35, 0.2, 0.42, 0.44, "e8b84a"), box(W - 0.52, 0.6, 0.55, 0.2, 0.42, 0.44, "d9695f");
-    for (const s of [-1, 1]) for (const x of [-1.1, -0.15]) box(W + x, 0, -0.4 + s * 1.35, 0.1, 0.12, 0.1, "5a3a22");
-    box(W - 0.38, 0, 1.7, 0.36, 0.05, 0.36, "4a3a30"), box(W - 0.38, 0.05, 1.7, 0.06, 1.5, 0.06, "4a3a30"), box(W - 0.38, 1.5, 1.7, 0.5, 0.4, 0.5, "ffe6b0"), box(W - 0.38, 1.86, 1.7, 0.38, 0.06, 0.38, "ffefc8"), box(W + 0.02, 1.3, -0.4, 0.16, 0.1, 3.2, "fbf6ea"), box(W + 0.02, 2.92, -0.4, 0.16, 0.1, 3.2, "fbf6ea");
-    for (const z of [-1.95, -0.4, 1.05]) box(W + 0.02, 1.35, z, 0.12, 1.6, 0.08, "fbf6ea");
-    box(W + 0.02, 2.12, -0.4, 0.1, 0.07, 3, "fbf6ea"), box(W - 0.12, 3.1, -0.4, 0.06, 0.06, 3.7, "8a5a34");
-    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) box(W - 0.1, 1.05, -0.4 + s * (1.42 + i * 0.13), 0.1, 2.05, 0.12, i % 2 ? "d9695f" : "e27f74");
+    sCyl(-3.6, 2.7, -L + 0.32, 0.12, 0.16, 0.24, "ffffff", 14);
+    for (let i = 0; i < 6; i++) sBall(-3.6 + (r() - 0.5) * 0.3, 3.02 + r() * 0.16, -L + 0.32 + (r() - 0.5) * 0.24, 0.13, 0.12, 0.13, pk(["86cd74", "9bdb87"]), 8, 6);
+    /* 텔레비전 */
+    S(-W + 0.38, 0.08, -1.15, 0.72, 0.54, 2.6, wd, 0.1, 2);
+    for (const z of [-2.2, -0.1]) for (const x of [0.16, 0.6]) sCyl(-W + x, 0, z, 0.04, 0.05, 0.12, w2, 8, 0);
+    for (const z of [-1.75, -0.55]) sBall(-W + 0.76, 0.36, z, 0.04, 0.04, 0.04, "ffffff", 8, 6);
+    S(-W + 0.3, 0.6, -1.15, 0.3, 0.12, 0.6, "f2f4f6", 0.05), S(-W + 0.24, 0.72, -1.15, 0.12, 1.24, 2.08, "3d4149", 0.05, 2), sCyl(-W + 0.55, 0.62, 0, 0.08, 0.1, 0.2, "ffffff", 12), sBall(-W + 0.55, 0.92, 0, 0.13, 0.14, 0.13, "ffb0bb", 10, 7);
+    /* 소파 */
+    const s1 = "8fb8e2", s2 = "a7cbee";
+    S(W - 0.62, 0.12, -0.4, 1.15, 0.36, 3, s1, 0.12, 2), S(W - 0.24, 0.12, -0.4, 0.4, 1.08, 3, s1, 0.17, 3);
+    for (const s of [-1, 1]) S(W - 0.62, 0.12, -0.4 + s * 1.42, 1.18, 0.64, 0.32, s1, 0.15, 3);
+    for (const s of [-1, 0, 1]) S(W - 0.72, 0.44, -0.4 + s * 0.86, 0.88, 0.18, 0.84, s2, 0.08, 2);
+    S(W - 0.52, 0.6, -1.35, 0.2, 0.44, 0.46, "ffd584", 0.1, 3), S(W - 0.52, 0.6, 0.55, 0.2, 0.44, 0.46, "ffa79a", 0.1, 3);
+    for (const s of [-1, 1]) for (const x of [-1.1, -0.15]) sCyl(W + x, 0, -0.4 + s * 1.35, 0.04, 0.05, 0.13, w2, 8, 0);
+    /* 스탠드, 창문, 커튼 */
+    sCyl(W - 0.38, 0, 1.7, 0.2, 0.18, 0.05, "ffffff", 16), sCyl(W - 0.38, 0.05, 1.7, 0.025, 0.025, 1.5, "ffffff", 8, 0), glow(() => sCyl(W - 0.38, 1.48, 1.7, 0.3, 0.2, 0.4, "fff0c4", 18));
+    for (const y of [1.3, 2.92]) S(W + 0.02, y, -0.4, 0.18, 0.12, 3.3, "ffffff", 0.05);
+    for (const z of [-1.98, -0.4, 1.18]) S(W + 0.02, 1.35, z, 0.13, 1.6, 0.1, "ffffff", 0.04);
+    S(W + 0.02, 2.12, -0.4, 0.11, 0.08, 3.1, "ffffff", 0.03), S(W - 0.12, 3.1, -0.4, 0.07, 0.07, 3.9, wd, 0.035);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) sCyl(W - 0.12, 1.02, -0.4 + s * (1.4 + i * 0.13), 0.085, 0.07, 2.08, i % 2 ? "ffc6bd" : "ffd3cb", 8, 0);
+    /* 방석, 밥그릇, 장난감 상자 */
     const [bx, bz] = RSPOT.bed;
-    for (let i = 0; i < 14; i++) {
-      const a = i / 14 * 6.283;
-      box(bx + Math.cos(a) * 0.72, 0, bz + Math.sin(a) * 0.6, 0.36, 0.24, 0.34, i % 2 ? "8f6fb0" : "9d7fbd");
-    }
-    box(bx, 0, bz, 1.35, 0.1, 1.1, "f3ead8"), box(bx, 0, bz, 1.05, 0.13, 0.85, "fbf5e8");
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; sBall(bx + Math.cos(a) * 0.74, 0.13, bz + Math.sin(a) * 0.62, 0.23, 0.15, 0.22, "b7a2e0", 10, 7, 0.85); }
+    sDisc(bx, 0.09, bz, 0.74, 0.62, "fff8ec", 24), sBall(bx, 0.07, bz, 0.6, 0.07, 0.5, "fffdf7", 16, 6);
     const [ox, oz] = RSPOT.bowl;
-    box(ox + 0.55, 0, oz, 0.7, 0.02, 1.2, "cfe3ea");
-    for (const [z, c, f] of [[-0.27, "d9534a", "8a5a34"], [0.27, "4f8fc9", "bfe4f5"]])
-      box(ox + 0.55, 0.02, oz + z, 0.42, 0.13, 0.42, c), box(ox + 0.55, 0.12, oz + z, 0.32, 0.045, 0.32, f);
-    box(-4.25, 0, 3.62, 1.1, 0.5, 0.8, "c9924f"), box(-4.25, 0.44, 3.62, 1.16, 0.08, 0.86, "a87038");
-    for (const [x, z, c] of [[-4.5, 3.5, "e23a34"], [-4.1, 3.75, "ffd23f"], [-3.95, 3.45, "5fb7ff"], [-4.35, 3.8, "7cc55a"]]) box(x, 0.46, z, 0.24, 0.22, 0.24, c);
-    for (const s of [-1, 1]) box(s * 0.72, 0, L + 0.02, 0.14, 2.5, 0.26, "7a4a28");
-    box(0, 2.42, L + 0.02, 1.6, 0.14, 0.26, "7a4a28"), box(0, 0, L - 0.62, 1.3, 0.02, 0.7, "7a8a5a"), box(0, 0, L + 0.4, 1.5, 0.02, 0.6, "c9b48a");
-    for (const s of [-1, 1])
-      box(s * 2.6, 0, 0, 0, 0, 0, "ffffff");
-    if (box(0, H - 0.75, 0.3, 0.05, 0.6, 0.05, "4a3a30"), box(0, H - 1, 0.3, 0.6, 0.28, 0.6, "ffe6b0"), box(0, H - 0.74, 0.3, 0.66, 0.06, 0.66, "c9a05a"), xm) {
-      box(3.85, 0, -3.6, 0.3, 0.34, 0.3, "6b4a2b");
-      const G = ["2f7a3a", "3a8c44", "2a6e34", "35843f"];
-      for (let k = 0; k < 7; k++) {
-        const w = 1.7 - k * 0.23;
-        box(3.85, 0.3 + k * 0.4, -3.6, w, 0.42, w, G[k % 4]), box(3.85, 0.3 + k * 0.4, -3.6, w + 0.12, 0.14, w + 0.12, "eef6ee");
-      }
-      box(3.85, 3.1, -3.6, 0.26, 0.26, 0.1, "ffd23f"), box(3.85, 3.03, -3.6, 0.1, 0.4, 0.12, "ffd23f");
-      for (const [x, z, w, h, c, b] of [[3.2, -2.9, 0.42, 0.34, "d23b36", "ffffff"], [4.4, -2.95, 0.36, 0.44, "3a7bd5", "ffd23f"], [3.75, -2.72, 0.34, 0.26, "f0b429", "d23b36"]])
-        box(x, 0, z, w, h, w, c), box(x, 0, z, 0.08, h + 0.01, w + 0.02, b), box(x, 0, z, w + 0.02, h + 0.01, 0.08, b), box(x, h, z, 0.2, 0.07, 0.1, b);
-    } else {
-      box(3.85, 0, -3.6, 0.6, 0.5, 0.6, "d9d2c2"), box(3.85, 0.48, -3.6, 0.1, 1.1, 0.1, "5c4130");
-      for (let i = 0; i < 16; i++) box(3.85 + (r() - 0.5) * 1.1, 1.2 + r() * 1.1, -3.6 + (r() - 0.5) * 1, 0.34, 0.3, 0.34, pk(["4c8a3c", "5a9c48", "3f7a34"]));
-    }
+    sDisc(ox + 0.55, 0.014, oz, 0.42, 0.66, "d6ecf4", 24);
+    for (const [z, c, f] of [[-0.27, "ff9588", "b98458"], [0.27, "7fb9ea", "cdeffb"]]) sCyl(ox + 0.55, 0.02, oz + z, 0.25, 0.2, 0.14, c, 18), sDisc(ox + 0.55, 0.163, oz + z, 0.165, 0.165, f, 18);
+    S(-4.25, 0, 3.62, 1.14, 0.5, 0.84, "ffd9a8", 0.12, 2), S(-4.25, 0.42, 3.62, 1.2, 0.1, 0.9, wd, 0.05, 2);
+    for (const [x, z, c] of [[-4.5, 3.5, "ff8f86"], [-4.1, 3.75, "ffd766"], [-3.95, 3.45, "86c8ff"], [-4.35, 3.8, "98da84"]]) sBall(x, 0.6, z, 0.15, 0.15, 0.15, c, 12, 8);
+    /* 문틀, 발판, 천장 등, 화분 */
+    for (const s of [-1, 1]) S(s * 0.74, 0, L + 0.02, 0.18, 2.5, 0.28, "ffffff", 0.06);
+    S(0, 2.4, L + 0.02, 1.68, 0.18, 0.28, "ffffff", 0.06), sDisc(0, 0.016, L - 0.66, 0.66, 0.36, "bfe0b0", 20), box(0, 0, L + 0.4, 1.5, 0.02, 0.6, "e8dcc8");
+    sCyl(0, H - 0.72, 0.3, 0.02, 0.02, 0.72, "ffffff", 6, 0), glow(() => (sCyl(0, H - 1.02, 0.3, 0.42, 0.24, 0.32, "fff0c4", 22), sBall(0, H - 1, 0.3, 0.13, 0.13, 0.13, "ffffff", 10, 7)));
+    sCyl(3.85, 0, -3.6, 0.27, 0.34, 0.5, "ffffff", 18), sDisc(3.85, 0.503, -3.6, 0.29, 0.29, "a9795a", 18), sCyl(3.85, 0.48, -3.6, 0.05, 0.04, 1, "b98660", 8, 0);
+    for (let i = 0; i < 11; i++) { const a = i * 2.4, q = 0.12 + (i % 4) * 0.12; sBall(3.85 + Math.cos(a) * q, 1.45 + i * 0.085, -3.6 + Math.sin(a) * q, 0.3, 0.27, 0.3, pk(["7cc76a", "8fd57c", "9fe08c"]), 10, 7, 0.8); }
   });
+  const WC = { a4622f: "f0c49a", "8a4f24": "e3b083", c98f5a: "e8b88a", a8713f: "d9a273" }, rb = (x, y, z, w, h, d, c) => sBox(x, y, z, w, h, d, WC[c] || c, Math.min(0.09, w * 0.4, h * 0.4, d * 0.4), 2);
   const DR = part(() => {
-    box(0.62, 0, 0, 1.24, 2.4, 0.09, "a4622f");
-    for (const y of [0.2, 1.35]) box(0.62, y, 0, 0.92, 0.85, 0.12, "8a4f24");
-    box(1.1, 1.1, -0.08, 0.08, 0.08, 0.1, "ffd454");
+    rb(0.62, 0, 0, 1.24, 2.4, 0.09, "a4622f");
+    for (const y of [0.2, 1.35]) rb(0.62, y, 0, 0.92, 0.85, 0.12, "8a4f24");
+    rb(1.1, 1.1, -0.08, 0.08, 0.08, 0.1, "ffd454");
   });
-  P.door = DR, P.fire = ["ff7a1a", "ffb52e", "ffe27a"].map((c, i) => part(() => box(0, 0, 0, 0.2 - 0.04 * i, 0.34 - 0.06 * i, 0.16 - 0.03 * i, c))), P.lt = ["ff3b3b", "ffd23f", "29b6f6", "66ff7a", "ff7fd0"].map((c) => part(() => box(0, 0, 0, 0.09, 0.09, 0.09, c))), P.lid = part(() => {
+  P.door = DR, P.fire = ["ff7a1a", "ffb52e", "ffe27a"].map((c, i) => part(() => rb(0, 0, 0, 0.2 - 0.04 * i, 0.34 - 0.06 * i, 0.16 - 0.03 * i, c))), P.lt = ["ff3b3b", "ffd23f", "29b6f6", "66ff7a", "ff7fd0"].map((c) => part(() => rb(0, 0, 0, 0.09, 0.09, 0.09, c))), P.lid = part(() => {
     for (const s of [-1, 1])
       box(s * 0.26, 0.05, 0.715, 0.31, 0.34, 0.09, DOG.lid), box(s * 0.26, 0.16, 0.765, 0.22, 0.045, 0.03, "2b1d18");
   }), P.toy = [part(() => {
-    box(0, -0.05, 0, 0.34, 0.1, 0.12, "f7f1e3");
-    for (const s of [-1, 1]) for (const e of [-1, 1]) box(s * 0.18, -0.07, e * 0.06, 0.12, 0.13, 0.12, "f7f1e3");
+    rb(0, -0.05, 0, 0.34, 0.1, 0.12, "f7f1e3");
+    for (const s of [-1, 1]) for (const e of [-1, 1]) rb(s * 0.18, -0.07, e * 0.06, 0.12, 0.13, 0.12, "f7f1e3");
   }), part(() => {
-    box(0, -0.13, 0, 0.27, 0.27, 0.27, "e23a34"), box(0, -0.05, 0, 0.285, 0.1, 0.285, "ffffff");
+    rb(0, -0.13, 0, 0.27, 0.27, 0.27, "e23a34"), rb(0, -0.05, 0, 0.285, 0.1, 0.285, "ffffff");
   }), part(() => {
-    box(0, -0.12, 0, 0.22, 0.24, 0.18, "c98f5a"), box(0, 0.1, 0, 0.19, 0.17, 0.17, "c98f5a");
+    rb(0, -0.12, 0, 0.22, 0.24, 0.18, "c98f5a"), rb(0, 0.1, 0, 0.19, 0.17, 0.17, "c98f5a");
     for (const s of [-1, 1])
-      box(s * 0.08, 0.25, 0, 0.07, 0.07, 0.05, "a8713f"), box(s * 0.13, -0.02, 0.04, 0.08, 0.15, 0.08, "c98f5a");
-    box(0, 0.14, 0.09, 0.08, 0.06, 0.03, "f3e2c2");
+      rb(s * 0.08, 0.25, 0, 0.07, 0.07, 0.05, "a8713f"), rb(s * 0.13, -0.02, 0.04, 0.08, 0.15, 0.08, "c98f5a");
+    rb(0, 0.14, 0.09, 0.08, 0.06, 0.03, "f3e2c2");
   })], CAT && (P.toy[0] = part(() => {
-    box(0, -0.09, 0, 0.32, 0.18, 0.1, "6fb7e6"), box(-0.04, -0.12, 0, 0.18, 0.24, 0.09, "8fcdf2"), box(0.21, -0.12, 0, 0.09, 0.24, 0.06, "4f97c8"), box(-0.11, 0.01, 0, 0.035, 0.035, 0.12, "1d191b");
+    rb(0, -0.09, 0, 0.32, 0.18, 0.1, "6fb7e6"), rb(-0.04, -0.12, 0, 0.18, 0.24, 0.09, "8fcdf2"), rb(0.21, -0.12, 0, 0.09, 0.24, 0.06, "4f97c8"), rb(-0.11, 0.01, 0, 0.035, 0.035, 0.12, "1d191b");
   }), P.toy[2] = part(() => {
-    box(0, -0.09, 0, 0.17, 0.16, 0.28, "9aa0aa"), box(0, -0.07, 0.16, 0.1, 0.1, 0.08, "9aa0aa"), box(0, -0.04, 0.205, 0.04, 0.04, 0.02, "f58a9f"), box(0, -0.06, -0.24, 0.03, 0.03, 0.22, "f2a9b4");
-    for (const s of [-1, 1]) box(s * 0.08, 0.04, 0.06, 0.09, 0.09, 0.03, "f2a9b4");
+    rb(0, -0.09, 0, 0.17, 0.16, 0.28, "9aa0aa"), rb(0, -0.07, 0.16, 0.1, 0.1, 0.08, "9aa0aa"), rb(0, -0.04, 0.205, 0.04, 0.04, 0.02, "f58a9f"), rb(0, -0.06, -0.24, 0.03, 0.03, 0.22, "f2a9b4");
+    for (const s of [-1, 1]) rb(s * 0.08, 0.04, 0.06, 0.09, 0.09, 0.03, "f2a9b4");
   }));
   ROOM.buf = g.createBuffer(), g.bindBuffer(g.ARRAY_BUFFER, ROOM.buf), g.bufferData(g.ARRAY_BUFFER, new Float32Array(data), g.STATIC_DRAW), ROOM.verts = data.length / 6, data = keep, SHADE = ks;
   const F = ROOM.fr = [{ k: "photo", c: [0, 2.78, -L + 0.36], r: [1, 0], w: 1.25, h: 1.25 }, { k: "photo", c: [-2.05, 2.25, -L + 0.05], r: [1, 0], w: 0.95, h: 0.95 }, { k: "photo", c: [2.05, 2.25, -L + 0.05], r: [1, 0], w: 0.95, h: 0.95 }, { k: "photo", c: [-W + 0.05, 2.2, 1.25], r: [0, -1], w: 1.05, h: 1.05 }, { k: "photo", c: [-W + 0.05, 2.2, 2.75], r: [0, -1], w: 1.05, h: 1.05 }, { k: "photo", c: [-2.4, 2.15, L - 0.05], r: [-1, 0], w: 1.15, h: 1.15 }, { k: "photo", c: [2.4, 2.15, L - 0.05], r: [-1, 0], w: 1.15, h: 1.15 }, { k: "photo", c: [W - 0.05, 2.2, 3.1], r: [0, 1], w: 1, h: 1 }, { k: "video", c: [-W + 0.312, 1.36, -1.15], r: [0, -1], w: 1.92, h: 1.08 }, { k: "win", c: [W + 0.12, 2.12, -0.4], r: [0, 1], w: 3.1, h: 1.65 }], V = [];
@@ -2530,7 +2518,7 @@ function roomTex(f, draw) {
   draw(x, v.width, v.height), g.bindTexture(g.TEXTURE_2D, f.tex), g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, !1), g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, v);
 }
 function roomFrameArt(x, w, h, im, dt) {
-  x.fillStyle = "#8a5a34", x.fillRect(0, 0, w, h), x.fillStyle = "#a87046", x.fillRect(6, 6, w - 12, h - 12), x.fillStyle = "#fffaf0", x.fillRect(20, 20, w - 40, h - 40);
+  x.fillStyle = "#f3dcc0", x.fillRect(0, 0, w, h), x.fillStyle = "#ffffff", x.fillRect(5, 5, w - 10, h - 10), x.fillStyle = "#fffaf0", x.fillRect(20, 20, w - 40, h - 40);
   const a = 30, W2 = w - 60, H2 = h - 60;
   if (im) {
     const r = Math.max(W2 / im.width, H2 / im.height), sw = W2 / r, s2 = H2 / r;
@@ -2557,12 +2545,11 @@ async function roomSet(f, n) {
         x.fillStyle = "#1b2430", x.fillRect(0, 0, w, h), x.fillStyle = "#ffd23f", x.font = "bold 44px sans-serif", x.textAlign = "center", x.fillText("📺 " + dogName() + " TV", w / 2, h / 2 - 14), x.fillStyle = "#dfe8f0", x.font = "26px sans-serif", x.fillText("영상을 추가하면 여기서 나와요", w / 2, h / 2 + 38);
       else {
         roomFrameArt(x, w, h);
-        const [c, b] = RART[n % 3];
+        
         if (n == 0)
-          x.fillStyle = "#8a5a34", x.textAlign = "center", x.font = "70px sans-serif", x.fillText("🐾", w / 2, h / 2 - 4), x.font = "bold 23px sans-serif", x.fillText("여기를 눌러", w / 2, h / 2 + 44), x.fillText("사진을 걸어 주세요", w / 2, h / 2 + 74);
+          x.fillStyle = "#8a6a58", x.textAlign = "center", x.font = "70px sans-serif", x.fillText("🐾", w / 2, h / 2 - 4), x.font = "bold 23px sans-serif", x.fillText("여기를 눌러", w / 2, h / 2 + 44), x.fillText("사진을 걸어 주세요", w / 2, h / 2 + 74);
         else {
-          x.fillStyle = "#fff1dc", x.fillRect(30, 30, w - 60, h - 60), x.fillStyle = "#" + c;
-          for (let i2 = 0; i2 < 42; i2++) b[i2] == "1" && x.fillRect(62 + i2 % 7 * 28, 76 + (i2 / 7 | 0) * 28, 28, 28);
+          x.fillStyle = ["#ffe6ea", "#e2f3ff", "#fff3d2"][n % 3], x.fillRect(30, 30, w - 60, h - 60), x.textAlign = "center", x.font = "150px sans-serif", x.fillStyle = "#000", x.fillText(["🌷", "🌈", "🌻"][n % 3], w / 2, h / 2 + 54);
         }
       }
     });
@@ -2578,23 +2565,13 @@ async function roomSet(f, n) {
 }
 function roomWin(f) {
   roomTex(f, (x, w, h) => {
-    const G = x.createLinearGradient(0, 0, 0, h), n = SKY.night, dk = SKY.dark && !n;
-    if (G.addColorStop(0, n ? "#0b1236" : dk ? "#7a7ac8" : "#5fb4f5"), G.addColorStop(1, n ? "#33427a" : dk ? "#ffc59a" : "#d6f0ff"), x.fillStyle = G, x.fillRect(0, 0, w, h), n) {
-      x.fillStyle = "#fff";
-      for (let i = 0; i < 40; i++) x.fillRect(i * 97 % w, i * 53 % (h * 0.6), 3, 3);
-      x.fillStyle = "#fff3c4", x.fillRect(w * 0.72, h * 0.14, 34, 34);
-    } else {
-      x.fillStyle = "#ffffff";
-      for (const [a, b, c] of [[60, 50, 90], [230, 80, 120], [400, 40, 80]])
-        x.fillRect(a, b, c, 16), x.fillRect(a + 18, b - 12, c * 0.55, 14);
-    }
-    x.fillStyle = n ? "#23402a" : "#79b84d", x.fillRect(0, h * 0.68, w, h);
-    for (let i = 0; i < 9; i++) {
-      const a = i * 62 - 10, b = h * 0.68 - 40 - i * 37 % 34;
-      x.fillStyle = n ? "#2a2018" : "#6b4a2b", x.fillRect(a + 22, b + 40, 14, 50), x.fillStyle = n ? ["#1e3a24", "#24452b"][i % 2] : ["#4f9a3c", "#5fae48"][i % 2], x.fillRect(a, b, 58, 46), x.fillRect(a + 10, b - 14, 38, 18);
-    }
-    for (let i = 0; i < 34; i++)
-      x.fillStyle = ["#ff5fa2", "#ffd23f", "#ffffff", "#b06bff"][i % 4], x.globalAlpha = n ? 0.45 : 1, x.fillRect(i * 71 % w, h * 0.78 + i * 29 % (h * 0.2), 8, 8);
+    const G = x.createLinearGradient(0, 0, 0, h), n = SKY.night, dk = SKY.dark && !n, C = (a, b, r, c, ry) => { x.fillStyle = c, x.beginPath(), x.ellipse(a, b, r, ry || r, 0, 0, 7), x.fill(); };
+    G.addColorStop(0, n ? "#0b1236" : dk ? "#7a7ac8" : "#7cc4f8"), G.addColorStop(1, n ? "#33427a" : dk ? "#ffc59a" : "#e4f6ff"), x.fillStyle = G, x.fillRect(0, 0, w, h);
+    if (n) { for (let i = 0; i < 40; i++) C(i * 97 % w, i * 53 % (h * 0.6), 1.7, "#fff"); C(w * 0.76, h * 0.2, 19, "#fff3c4"); }
+    else for (const [a, b, r] of [[100, 60, 20], [290, 92, 26], [440, 50, 17]]) C(a, b, r * 1.5, "#fff", r), C(a - r * 1.3, b + 5, r, "#fff", r * 0.7), C(a + r * 1.4, b + 4, r * 1.1, "#fff", r * 0.75);
+    C(w * 0.25, h * 1.12, w * 0.5, n ? "#2a4a38" : "#a5dc88", h * 0.5), C(w * 0.8, h * 1.16, w * 0.5, n ? "#23402f" : "#93d077", h * 0.5);
+    for (let i = 0; i < 7; i++) { const a = i * 78 + 14, b = h * 0.66 - i * 37 % 26; x.fillStyle = n ? "#3a2c26" : "#b08060", x.fillRect(a - 4, b, 8, 46), C(a, b - 6, 28, n ? "#28503a" : ["#7fc76c", "#93d47f"][i % 2]), C(a + 12, b - 18, 18, n ? "#2f5b42" : "#a3de90"); }
+    for (let i = 0; i < 30; i++) x.globalAlpha = n ? 0.45 : 1, C(i * 71 % w, h * 0.82 + i * 29 % (h * 0.16), 4.5, ["#ff93a6", "#ffd06b", "#ffffff", "#cfa8ff"][i % 4]);
     x.globalAlpha = 1;
   });
 }
@@ -2895,11 +2872,11 @@ function roomDraw(T) {
   const cw = c.width, chh = c.height, ff = Math.max(1.05, Math.min(1.45, 1.37 * cw / chh)), fx = ff * chh / cw, D = ROOM.D, P = ROOM.P, n = SKY.night;
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT), g.useProgram(p), bindMain(ROOM.buf);
   const m1 = (k) => g.getUniformLocation(p, k), uo = m1("off"), us = m1("scl"), ul = m1("loc"), ur = m1("rl"), up = m1("pt"), ut = m1("tint");
-  g.uniform2f(m1("nf"), 1.001, 0.08), g.uniform1f(m1("cyy"), CY), g.uniform1f(m1("al"), 1), g.uniform2f(m1("fg"), 500, 900), g.uniform4f(m1("cam"), X, Z, A, B), g.uniform3f(m1("fogc"), 1, 1, 1), g.uniform1f(m1("nz"), 0.35), g.uniform1f(us, 1), g.uniform3f(ul, 0, 0, 0), g.uniform1f(ur, 0), g.uniform1f(up, 0);
+  g.uniform2f(m1("nf"), 1.001, 0.08), g.uniform1f(m1("cyy"), CY), g.uniform1f(m1("al"), 1), g.uniform2f(m1("fg"), 500, 900), g.uniform4f(m1("cam"), X, Z, A, B), g.uniform3f(m1("fogc"), 1, 1, 1), g.uniform1f(m1("nz"), -0.35), g.uniform1f(us, 1), g.uniform3f(ul, 0, 0, 0), g.uniform1f(ur, 0), g.uniform1f(up, 0);
   const fl = 0.98 + Math.sin(T * 7) * 0.012 + Math.sin(T * 11.3) * 0.01, TN = n ? [0.86 * fl, 0.72 * fl, 0.6 * fl] : SKY.dark ? [1 * fl, 0.9 * fl, 0.8 * fl] : [1, 0.98, 0.95], dr = (q, x, y, z, yw = 0, k = 1, pt = 0, rl = 0) => {
     g.uniform1f(us, k), g.uniform4f(uo, x, y, z, yw), g.uniform1f(up, pt), g.uniform1f(ur, rl), g.drawArrays(g.TRIANGLES, q[0], q[1]);
   };
-  g.uniform3f(ut, ...TN), bgFade(STG.fade[0], n ? 0.03 : 0.17), dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5), bgFade(0, 0), g.uniform1f(m1("nz"), 0.1), g.uniform3f(ut, 1.15, 1.1, 1);
+  g.uniform3f(ut, ...TN), bgFade(STG.fade[0], n ? 0.03 : 0.17), dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5), bgFade(0, 0), g.uniform3f(ut, 1.15, 1.1, 1);
   for (let i = 0; i < 15; i++) {
     const u = (T * 1.3 + i * 0.37) % 1, x = -0.44 + i % 5 * 0.22 + Math.sin(T * 5 + i * 2) * 0.04;
     dr(P.fire[u < 0.3 ? 2 : u < 0.65 ? 1 : 0], x * (1 - u * 0.45), 0.17 + u * 0.5, -ROOM.L + 0.78 + i % 2 * 0.05, Math.sin(T * 3 + i) * 0.3, 1.35 * (1 - u * 0.7));
