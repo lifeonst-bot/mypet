@@ -563,8 +563,8 @@ const g2=DOG2.find(o=>o[0]==BREED);if(g2){const o=g2[5];DOGS[BREED]={c:o.c,b:o.b
  /* 몸 무늬 */const b0=DOGS[BREED];b0.body2=()=>{if(o.tb)for(const z of[-.52,-.26,0,.26])box(0,.6,z,1.02,.49,.1,o.tb);if(o.sp){let s=5;const r=()=>(s=s*48271%2147483647)/2147483647;for(let i=0;i<5;i++)for(let j=0;j<3;j++){const z=-.56+i*.26+r()*.08;box((j-1)*.3+r()*.08,1.075,z,.14,.015,.13,o.sp);if(j<2)for(const k of[-1,1])box(k*.5,.55+j*.24+r()*.06,z+(j?.1:0),.016,.13,.13,o.sp)}}
   if(o.side)for(const s of[-1,1])for(let i=0;i<5;i++)box(s*.51,.24+(i&1)*.05,(i-2)*.27,.1,.7,.24,i&1?o.side:o.c);if(o.fz)box(0,.4,.56,1.14,.74,.4,o.fz)}}
 
-const K=CATS.find(o=>o.id==BREED);if(K)return {lid:(K.f||[]).reduce((a,q)=>q[0]<=185&&q[0]+q[2]>=185&&q[1]<=240&&q[1]+q[3]>=240?q[4]:a,K.c),body:()=>catBody(K),head:()=>catHead(K),tail:()=>catTail(K),leg:(x,z)=>catLeg(K,x,z)}
-return {lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})
+const K=CATS.find(o=>o.id==BREED);if(K)return {fur:K.c,lid:(K.f||[]).reduce((a,q)=>q[0]<=185&&q[0]+q[2]>=185&&q[1]<=240&&q[1]+q[3]>=240?q[4]:a,K.c),body:()=>catBody(K),head:()=>catHead(K),tail:()=>catTail(K),leg:(x,z)=>catLeg(K,x,z)}
+return {fur:DOGS[BREED].c,lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})
 const DOG=petOf(BREED)
 /* ===== 고양이일 때 달라지는 것: 말, 울음소리, 골골송 ===== */
 const CATSAY=CAT?{'안녕! 잘 있었어? 💕':'야옹~ 왔냥? 💕','고마워! 💕':'고맙다냥! 💕','헤헤 좋아! 💕':'골골골… 좋다냥 💕','더 쓰다듬어 줘~ 🐾':'거기거기, 더 긁어 줘~ 🐾','기분 좋아 😊':'골골골… 😽','쪽! 💕':'쪽! 💕','또 던져줘! 🎾':'잡았다냥! 또 던져 봐 🧶','집이다! 🏠':'역시 집이 최고다냥 🏠','집이 최고야! 🏠':'여긴 다 내 자리다냥 🏠','쿨쿨… 💤':'식빵 굽는 중… 🍞💤','잘 잤다~ 😊':'하아암~ 잘 잤다냥','으응… 일어났어 😪':'으냥… 깨웠냥? 😾','소파가 제일 좋아 🛋️':'이 소파는 이제 내 거다냥 🛋️','냠냠! 🍖':'냠냠! 맛있다냥 🐟','뼈다귀다! 🦴':'생선이다냥! 🐟','공이다! 🔴':'공이다냥! 🔴','곰돌이다! 🧸':'쥐돌이 잡았다냥! 🐭','따뜻하다~ 🔥':'따끈따끈… 녹는다냥 🔥','배고파… 간식 선물해 줄래? 🥺':'배고프다냥… 간식 없냥? 🥺'}:{}
@@ -2968,30 +2968,61 @@ try {
 const avatar=(b,bg=1)=>'<svg viewBox="0 0 512 512" shape-rendering="crispEdges">'+(bg?'<rect width="512" height="512" fill="#'+b.b+'"/>':'')+b.g.split(';').map(r=>{const [x,y,w,h,c]=r.split(',');return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#'+c+'"/>'}).join('')+'</svg>'
 const ONB={step:0,cat:0,pick:null,edit:false},byId=id=>BREEDS.find(b=>b.id==id)
 $('onbDog').innerHTML=avatar(byId('retriever'))+'<b>댕댕이</b>';$('onbCat').innerHTML=avatar(byId('c_cheese'))+'<b>냥이</b>'
-/* ---- 고른 친구를 3D로 보여 주기: 정면 → 좌우 → 위아래 → 한 바퀴. 밀면 직접 돌려 봄 ---- */
+/* ---- 고른 친구를 3D로 보여 주기: 둘러보기 → 킁킁 → 앉아서 올려다보기 → 한 바퀴 걷기. 밀면 직접 돌려 봄 ---- */
 const PV={id:null,g:null,bad:false,y:0,v:0,drag:null,t0:0,last:0,free:0}
 function pvInit(){const cv=document.createElement('canvas'),q=cv.getContext('webgl',{alpha:false,antialias:true});if(!q)throw Error('webgl');const sh=(t,s)=>{const a=q.createShader(t);q.shaderSource(a,s);q.compileShader(a);if(!q.getShaderParameter(a,q.COMPILE_STATUS))throw Error(q.getShaderInfoLog(a));return a},p=q.createProgram()
- q.attachShader(p,sh(q.VERTEX_SHADER,`attribute vec3 pos,col;uniform vec3 piv,off,rot,cam;uniform vec2 f;uniform float yaw;varying vec3 c,w;
-void main(){c=col;w=pos;vec3 L=pos;float a=cos(rot.x),b=sin(rot.x);L=vec3(L.x,L.y*a-L.z*b,L.y*b+L.z*a);a=cos(rot.z);b=sin(rot.z);L=vec3(L.x*a-L.y*b,L.x*b+L.y*a,L.z);a=cos(rot.y);b=sin(rot.y);L=vec3(L.x*a+L.z*b,L.y,-L.x*b+L.z*a)+piv+off;a=cos(yaw);b=sin(yaw);L=vec3(L.x*a+L.z*b,L.y-cam.x,-L.x*b+L.z*a-cam.y);a=cos(cam.z);b=sin(cam.z);float y=L.y*a-L.z*b,z=-(L.y*b+L.z*a);gl_Position=vec4(L.x*f.x,y*f.y,z*1.02-.2,z);}`))
+ q.attachShader(p,sh(q.VERTEX_SHADER,`attribute vec3 pos,col;uniform vec3 piv,off,rot,cam;uniform vec2 f,wp;uniform float yaw;varying vec3 c,w;
+void main(){c=col;w=pos;vec3 L=pos;float a=cos(rot.x),b=sin(rot.x);L=vec3(L.x,L.y*a-L.z*b,L.y*b+L.z*a);a=cos(rot.z);b=sin(rot.z);L=vec3(L.x*a-L.y*b,L.x*b+L.y*a,L.z);a=cos(rot.y);b=sin(rot.y);L=vec3(L.x*a+L.z*b,L.y,-L.x*b+L.z*a)+piv+off;a=cos(yaw);b=sin(yaw);L=vec3(L.x*a+L.z*b+wp.x,L.y-cam.x,-L.x*b+L.z*a+wp.y-cam.y);a=cos(cam.z);b=sin(cam.z);float y=L.y*a-L.z*b,z=-(L.y*b+L.z*a);gl_Position=vec4(L.x*f.x,y*f.y,z*1.02-.2,z);}`))
  q.attachShader(p,sh(q.FRAGMENT_SHADER,`precision highp float;varying vec3 c,w;uniform float nz;void main(){vec3 k=floor(w*8.+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);gl_FragColor=vec4(c*(1.+(.16*r-.08)*nz),1.);}`))
  q.linkProgram(p);if(!q.getProgramParameter(p,q.LINK_STATUS))throw Error('link');q.useProgram(p);q.enable(q.DEPTH_TEST);PV.buf=q.createBuffer();q.bindBuffer(q.ARRAY_BUFFER,PV.buf);['pos','col'].forEach((n,i)=>{const a=q.getAttribLocation(p,n);q.enableVertexAttribArray(a);q.vertexAttribPointer(a,3,q.FLOAT,false,24,i*12)})
- PV.u={};for(const n of ['piv','off','rot','cam','f','yaw','nz'])PV.u[n]=q.getUniformLocation(p,n);PV.cv=cv;PV.g=q
+ PV.u={};for(const n of ['piv','off','rot','cam','f','yaw','nz','wp'])PV.u[n]=q.getUniformLocation(p,n);PV.cv=cv;PV.g=q
  cv.addEventListener('webglcontextlost',()=>{PV.g=null;PV.id=null;if(ONB.step==3)$('onbFace').innerHTML=avatar(ONB.pick)})
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);PV.drag=e.clientX};cv.onpointermove=e=>{if(PV.drag==null)return;PV.v=(e.clientX-PV.drag)*.014;PV.y+=PV.v;PV.drag=e.clientX;PV.free=performance.now()/1000+2.2};cv.onpointerup=cv.onpointercancel=()=>{PV.drag=null}}
 function pvOpen(b){if(PV.bad)return false;try{if(!PV.g)pvInit();const q=PV.g,ks=data,kh=SHADE,P=petOf(b.id),R={},part=(n,f)=>{const s=data.length/6;f();R[n]=[s,data.length/6-s]};data=[];SHADE=[.93,.98,.95,.9,.86,1.04]
   try{part('body',P.body);part('head',P.head);part('tail',P.tail);let i=0;for(const x of [-.3,.3])for(const z of [-.45,.45])part('leg'+i++,()=>P.leg(x,z))
+   part('neck',()=>box(0,.72,.47,.62,.56,.42,P.fur));part('lid',()=>{for(const s of [-1,1])box(s*.262,.04,.72,.31,.35,.12,P.lid)})
    /* 바닥 그림자 */const n=parseInt(b.b,16),c=[n>>16,n>>8&255,n&255].map(v=>v/255*.86);part('sh',()=>{for(let k=0;k<36;k++)for(const [a,r] of [[0,0],[k,1],[k+1,1]])data.push(Math.sin(a/36*6.2832)*r*.92,0,Math.cos(a/36*6.2832)*r*1.12,...c)});PV.bg=[n>>16,n>>8&255,n&255].map(v=>v/255)
    q.bindBuffer(q.ARRAY_BUFFER,PV.buf);q.bufferData(q.ARRAY_BUFFER,new Float32Array(data),q.STATIC_DRAW)}finally{data=ks;SHADE=kh}
-  PV.R=R;PV.y=PV.v=0;PV.free=0;PV.t0=performance.now()/1000;const run=PV.id;PV.id=b.id;const F=$('onbFace');if(PV.cv.parentNode!=F){F.innerHTML='';F.append(PV.cv)}if(!PV.on){PV.on=true;requestAnimationFrame(pvFrame)}return true}catch(e){PV.bad=true;console.error('preview',e.message);return false}}
-/* 동작 하나하나: k초 때의 고개(좌우 y, 위아래 x, 갸웃 z)와 몸 돌기 */
-function pvPose(k){const e=(a,b)=>{const u=Math.max(0,Math.min(1,(k-a)/(b-a)));return u*u*(3-2*u)},o={x:0,y:0,z:0,turn:0,walk:0}
- o.y=.75*(e(1,1.6)-e(2.2,3))-.75*(e(2.2,3)-e(3.7,4.3));o.x=-.42*(e(4.6,5.1)-e(5.8,6.4))+.4*(e(5.8,6.4)-e(7.1,7.6));o.turn=e(7.9,10.7)*6.28319;o.walk=e(7.9,8.2)-e(10.4,10.7);o.z=.2*(e(11,11.4)-e(12,12.4));return o}
-function pvFrame(ms){const q=PV.g;if(!PV.id||!q||ONB.step!=3){PV.on=false;return}requestAnimationFrame(pvFrame);const T=ms/1000,dt=Math.min(.05,T-PV.last);PV.last=T;const cv=PV.cv,dp=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*dp),h=Math.round(cv.clientHeight*dp);if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
- const own=PV.drag!=null||T<PV.free;if(own){PV.t0=T;if(PV.drag==null){PV.y+=PV.v;PV.v*=.93}}else{PV.y=Math.atan2(Math.sin(PV.y),Math.cos(PV.y));PV.y-=PV.y*Math.min(1,dt*5);if(Math.abs(PV.y)>.03)PV.t0=T}
- const o=pvPose((T-PV.t0)%12.8),u=PV.u,fv=5*Math.min(1,w/h*1.02),wk=o.walk,ph=T*11;q.viewport(0,0,w,h);q.clearColor(...PV.bg,1);q.clear(q.COLOR_BUFFER_BIT|q.DEPTH_BUFFER_BIT);q.uniform2f(u.f,fv*h/w,fv);q.uniform3f(u.cam,2.1,8.6,.1);q.uniform1f(u.yaw,PV.y+o.turn)
- const by=Math.abs(Math.sin(ph))*.05*wk,dr=(n,px,py,pz,ox=0,oy=0,oz=0,rx=0,ry=0,rz=0)=>{q.uniform3f(u.piv,px,py,pz);q.uniform3f(u.off,ox,oy,oz);q.uniform3f(u.rot,rx,ry,rz);q.drawArrays(q.TRIANGLES,...PV.R[n])}
- q.uniform1f(u.nz,0);dr('sh',0,-.01,0);q.uniform1f(u.nz,.25);dr('body',0,0,0,0,by,0);dr('tail',0,0,0,Math.sin(T*7)*.13,by,0);dr('head',0,1.25,.6,0,by+Math.sin(T*2)*.012,0,o.x,o.y,o.z)
- for(let i=0;i<4;i++){const f=(i==1||i==2)?ph:ph+Math.PI;dr('leg'+i,0,0,0,0,Math.max(0,Math.cos(f))*.13*wk,Math.sin(f)*.15*wk)}}
+  PV.R=R;PV.y=PV.v=0;PV.free=0;PV.cat=!!b.cat;pvReset();PV.id=b.id;const F=$('onbFace');if(PV.cv.parentNode!=F){F.innerHTML='';F.append(PV.cv)}if(!PV.on){PV.on=true;requestAnimationFrame(pvFrame)}return true}catch(e){PV.bad=true;console.error('preview',e.message);return false}}
+/* ---- 움직임: 때마다 '가고 싶은 자세'만 정하고, 몸 부위마다 다른 빠르기의 용수철로 따라가게 해서 끊기지 않게 이어짐 ----
+   hy 고개 좌우, hp 위아래, hr 갸웃, hl 머리 높이, hf 머리 앞뒤, by 몸통 틀기, sit 앉기, low 앞몸 낮추기. q 는 빠르기 */
+const PVK=[[0,{q:1}],[1.1,{hy:.1,hp:.02}],[1.45,{hy:.5,by:.15,hr:-.05,hp:-.04,q:1.35}],[2.45,{hy:.6,by:.19,hr:-.03,hp:.03,q:.8}],
+ [3.2,{hy:.12,by:.1,hp:.13,hl:-.05,q:1.1}],[3.5,{hy:-.48,by:-.13,hr:.05,hp:-.02,q:1.1}],[4.5,{hy:-.38,by:-.12,hr:.08,hp:-.06,q:.8}],[5.3,{hy:-.05,hp:.06}],
+ [5.7,{hp:.4,hl:-.36,hf:.2,low:1,hy:.06,q:.85,sn:1}],[6.5,{hp:.44,hl:-.38,hf:.22,low:1,hy:.24,by:.06,hr:.05,q:.75,sn:1}],[7.4,{hp:.43,hl:-.37,hf:.2,low:1,hy:-.2,by:-.05,hr:-.05,q:.75,sn:1}],
+ [8.2,{hp:.08,hl:-.04,q:.8}],[8.8,{hy:.32,hr:-.06,hp:.04,by:.08}],[12.6,{hy:.3,hp:0}],
+ [13.4,{sit:1,hy:.38,hp:.05,hl:-.03,q:.8}],[14.3,{sit:1,hy:.5,hp:-.17,hl:.05,q:.85}],[15.2,{sit:1,hy:.56,hp:-.13,hr:.2,hl:.03,q:1}],[16.4,{sit:1,hy:.44,hp:-.15,hr:-.17,hl:.03,q:.9}],[17.5,{sit:1,hy:.5,hp:-.08,q:.8}],
+ [18.1,{hy:.36,hp:.1,hl:-.06,hf:.08,q:.9}],[18.9,{hy:.26,hp:.03}],[20.1,{hy:.04,hp:-.04}],[20.9,{hr:.05,q:.8}]],PVL=22
+const PVF={hy:1.5,hp:1.35,hr:1.15,hl:1.25,hf:1.2,by:.72,sit:.95,low:.95,sn:1.2,tl:1.1}/* 부위별 빠르기: 고개는 빠르고 몸통은 느림 */
+const PVW=[[8.7,13,0,5.55],[18.7,20.2,5.55,6.28319]],PVR=.42/* 걷기 [시작, 끝, 어느 각도에서, 어디까지], 걷는 원의 반지름. 사이에 비스듬히 멈춰 앉음 */
+function pvReset(){PV.s={};for(const k in PVF)PV.s[k]=[0,0];PV.t=0;PV.th=0;PV.gp=0;PV.w=0;PV.bl=2.3}
+/* 원을 따라 걷는 거리: 천천히 출발해 고르게 걷다가 천천히 멈춤 */
+function pvArc(t){let v=0;for(const [a,b,p,e] of PVW)if(t>a){const r=b-a<2?.4:.17,u=Math.min(1,(t-a)/(b-a)),n=1-r;v=p+(e-p)*(u<r?u*u/(2*r):u<1-r?u-r/2:n-(1-u)*(1-u)/(2*r))/n}return v}
+function pvStep(dt){PV.t+=dt;if(PV.t>=PVL){PV.t-=PVL;PV.th=0}const t=PV.t;let K=PVK[0][1];for(const [a,k] of PVK)if(t>=a)K=k
+ const N=Math.max(1,Math.ceil(dt/.008)),h=dt/N;for(const k in PVF){const s=PV.s[k],g=k=='tl'?PV.s.by[0]*.8+PV.s.hy[0]*.35:K[k]||0,w=6.2832*PVF[k]*(K.q||1)*(k=='by'||k=='tl'?1:1),z=k=='hy'||k=='hr'||k=='tl'?.82:.95;for(let i=0;i<N;i++){s[1]+=(w*w*(g-s[0])-2*z*w*s[1])*h;s[0]+=s[1]*h}}
+ const th=pvArc(t),v=Math.max(0,th-PV.th)/Math.max(dt,.001)*PVR;PV.th=th;PV.w+=(Math.min(1,v/.45)-PV.w)*Math.min(1,dt*9);PV.gp+=v*dt/.62
+ PV.bl-=dt;if(PV.bl<-.13)PV.bl=1.6+Math.random()*2.6}
+const pvRot=(v,x,y,z)=>{let [a,b,c]=v,s=Math.sin(x),q=Math.cos(x);[b,c]=[b*q-c*s,b*s+c*q];s=Math.sin(z);q=Math.cos(z);[a,b]=[a*q-b*s,a*s+b*q];s=Math.sin(y);q=Math.cos(y);return [a*q+c*s,b,-a*s+c*q]}
+function pvDraw(T){const q=PV.g,u=PV.u,cv=PV.cv,w=cv.width,h=cv.height,S={};for(const k in PVF)S[k]=PV.s[k][0]
+ const cat=PV.cat,W=PV.w,gp=PV.gp,TP=6.28319,br=Math.sin(T*2.1),wag=cat?Math.sin(T*1.5)*.22:Math.sin(T*8.5)*(.2+.12*S.sit+.1*Math.max(0,-S.hp)),fv=4.75*Math.min(1,w/h*1.02)
+ /* 몸통: 앞다리 위를 축으로 숙이고 앉음 */const P=[0,.5,.42],bp=-.4*S.sit+.07*S.low+br*.006+Math.cos(gp*2*TP)*.012*W,by=S.by+(cat?0:wag*.09),bz=-S.by*.05+Math.sin(gp*TP)*.03*W,yo=-.045*S.low+br*.006*(1-W)+Math.cos(gp*2*TP+.6)*.018*W
+ const X=PVR*(1-Math.cos(PV.th))-PVR*W*.0,Z=PVR*Math.sin(PV.th),cx=X*.55,hd=PV.y+PV.th
+ q.viewport(0,0,w,h);q.clearColor(...PV.bg,1);q.clear(q.COLOR_BUFFER_BIT|q.DEPTH_BUFFER_BIT);q.uniform2f(u.f,fv*h/w,fv);q.uniform3f(u.cam,2.1,8.6,.105);q.uniform1f(u.yaw,hd);{const c=Math.cos(PV.y),s=Math.sin(PV.y);q.uniform2f(u.wp,(X-cx)*c+Z*s,-(X-cx)*s+Z*c)}
+ /* n 조각을 p 를 축으로 돌리고 a 만큼 옮겨 그림 */
+ const dr=(n,p,r,a=[0,0,0])=>{const m=pvRot(p,...r);q.uniform3f(u.piv,p[0]-m[0],p[1]-m[1],p[2]-m[2]);q.uniform3f(u.off,...a);q.uniform3f(u.rot,...r);q.drawArrays(q.TRIANGLES,...PV.R[n])}
+ const B=[bp,by,bz],on=v=>{const m=pvRot([v[0]-P[0],v[1]-P[1],v[2]-P[2]],...B);return [m[0]+P[0],m[1]+P[1]+yo,m[2]+P[2]]},sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
+ q.uniform1f(u.nz,0);dr('sh',[0,0,0],[0,0,0],[0,-.01,-.06*S.sit]);q.uniform1f(u.nz,.25);dr('body',P,B,[0,yo,0])
+ /* 꼬리: 뿌리를 축으로 흔들림. 몸보다 조금 늦게 따라옴 */{const r=[0,.98,-.66],m=on(r);dr('tail',r,[bp*.55+(cat?.08*Math.sin(T*1.1):0)-.25*S.low*(cat?0:1),by-S.tl*.6+wag,(cat?Math.sin(T*1.5-.9)*.2:wag*.5)],sub(m,r))}
+ /* 머리와 목: 몸통 움직임을 따라가되 스스로 균형을 잡음 */
+ const n0=[0,1.18,.55],nm=on(n0),sf=S.sn*Math.sin(T*19)*.022,hyw=by+S.hy+Math.sin(T*.9)*.012,hpw=S.hp+sf+bp*.12-Math.cos(gp*2*TP+1.1)*.022*W+br*.008,ha=[Math.sin(hyw)*S.hf,S.hl+Math.sin(gp*2*TP+.4)*.014*W+br*.006,Math.cos(hyw)*S.hf],hr=[hpw,hyw,S.hr-S.hy*.05]
+ dr('neck',[0,.95,.48],[(hpw+bp)*.5+S.low*.25,by+S.hy*.45,S.hr*.45],[(nm[0]-n0[0])+ha[0]*.45,(nm[1]-n0[1])+ha[1]*.45,(nm[2]-n0[2])+ha[2]*.45])
+ {/* 머리 조각은 목 자리(0,1.25,.6)를 0으로 만든 것 */const k=[0,-.07,-.05],m=pvRot(k,...hr),a=[nm[0]+ha[0]-m[0],nm[1]+ha[1]-m[1],nm[2]+ha[2]-m[2]],put=n=>{q.uniform3f(u.piv,...a);q.uniform3f(u.off,0,0,0);q.uniform3f(u.rot,...hr);q.drawArrays(q.TRIANGLES,...PV.R[n])};put('head');const slow=cat&&PV.t>15.5&&PV.t<16.05;if(PV.bl<0||slow)put('lid')}
+ /* 다리: 네 발을 차례로 옮김. 땅에 닿은 발은 뒤로, 든 발은 앞으로 */
+ const lp=[0,.25,.5,.75],LX=[-.3,-.3,.3,.3],LZ=[-.45,.45,-.45,.45];for(let i=0;i<4;i++){const f=((gp+lp[i])%1+1)%1,A=.17,st=.64;let z,y=0;if(f<st)z=A-2*A*f/st;else{const e=(f-st)/(1-st),s=e*e*(3-2*e);z=-A+2*A*s;y=Math.sin(e*Math.PI)*.13}z*=W;y*=W;const p=[LX[i],0,LZ[i]],hind=!(i&1)
+  if(hind){const s=S.sit;dr('leg'+i,p,[-1.42*s+z*.5,by*.4*(1-s),0],[LX[i]*.28*s,y+.15*s,z*.6+.2*s])}else dr('leg'+i,p,[z*.55+.08*S.low,by*.3,0],[0,y,z*.55+.03*S.low])}}
+function pvFrame(ms){const q=PV.g;if(!PV.id||!q||ONB.step!=3){PV.on=false;return}requestAnimationFrame(pvFrame);const T=ms/1000,dt=Math.min(.05,Math.max(0,T-PV.last));PV.last=T;const cv=PV.cv,dp=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*dp),h=Math.round(cv.clientHeight*dp);if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ /* 손으로 돌릴 때는 걷기를 마저 끝내고 가만히 서 있음 */
+ if(PV.drag!=null||T<PV.free){if(PV.drag==null){PV.y+=PV.v;PV.v*=Math.pow(.03,dt)}if(PV.t<8.6)PV.t=Math.min(PV.t,.5);else if(PV.t>20.8)PV.t=20.8}else if(PV.y){PV.y=Math.atan2(Math.sin(PV.y),Math.cos(PV.y));PV.y-=PV.y*Math.min(1,dt*3.2);if(Math.abs(PV.y)<.002)PV.y=0}
+ pvStep(dt);pvDraw(T)}
 function onbGo(step){pushLayer('onb');onbShow(step)}
 function onbShow(step){ONB.step=step;if(step!=3)PV.id=null;$('onb').hidden=!step;$('onbKindS').hidden=step!=1;$('onbPick').hidden=step!=2;$('onbName').hidden=step!=3;$('onb').scrollTop=0;sceneOn=!step
  if(step==1){$('onbX').hidden=!ONB.edit;$('onbSub').hidden=ONB.edit;$('onbH1').textContent=ONB.edit?'어떤 친구로 바꿀까요?':'우리집 막내는 어떤 친구인가요?'}
