@@ -187,7 +187,7 @@ textarea{height:90px;resize:none}
 #onb section{max-width:560px;margin:auto;text-align:center}#onb h1{margin:0;font-size:24px;font-weight:900;line-height:1.35;word-break:keep-all}#onb p{margin:6px 0 18px;font-size:15px;color:#8a6a4a}
 #onbGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(min-width:520px){#onbGrid{grid-template-columns:repeat(4,1fr)}}
 #onbGrid h3{grid-column:1/-1;margin:10px 0 0;text-align:left;font-size:18px}#onbTwo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}#onbTwo b{display:block;margin-top:12px;font-size:20px}#onbTwo button{padding-bottom:14px!important}#onbKindS{padding-top:12vh}#onbGrid button,#onbTwo button{border:3px solid #fff;background:#fff;border-radius:18px;padding:0 0 9px;overflow:hidden;font:inherit;color:inherit;box-shadow:0 2px 0 #e3d0b0}#onbGrid button.on{border-color:#5d9c35}#onbGrid button:active,#onbTwo button:active{transform:scale(.96)}#onb svg,#breedNow svg{display:block;width:100%}#onbGrid b{display:block;margin:8px 4px 0;font-size:14px;line-height:1.25;word-break:keep-all}
-#onbX{margin-top:18px}.onbB{display:block;border:0;background:none;color:#8a6a4a;font:inherit;font-size:16px;padding:6px 2px 14px}#onbFace{width:min(58vw,30vh,240px);margin:0 auto 10px;border-radius:32px;overflow:hidden;box-shadow:0 4px 0 #e3d0b0}#onbKind{display:block;font-size:14px;color:#8a6a4a;margin-bottom:18px}
+#onbX{margin-top:18px}.onbB{display:block;border:0;background:none;color:#8a6a4a;font:inherit;font-size:16px;padding:6px 2px 14px}#onbFace{width:100%;height:min(42vh,360px);margin:0 auto 6px;border-radius:28px;overflow:hidden;box-shadow:0 4px 0 #e3d0b0;transition:height .25s}#onbFace canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#onbFace svg{height:100%!important}#onbTip{display:block;font-style:normal;font-size:12px;color:#a98c6a;margin-bottom:4px}#onbName.typing #onbFace{height:150px}#onbName.typing #onbTip{display:none}#onbKind{display:block;font-size:14px;color:#8a6a4a;margin-bottom:12px}
 #onbIn{display:block;width:100%;margin:16px 0 14px;padding:15px;font:inherit;font-size:22px;text-align:center;color:#4a2f1a;background:#fff;border:3px solid #d9bf94;border-radius:14px;outline:0;-webkit-user-select:text;user-select:text}#onbIn:focus{border-color:#5d9c35}#onbGo{width:100%;font-size:20px;padding:15px;border-radius:14px}
 #breedNow{display:flex;align-items:center;gap:12px;margin-bottom:10px}#breedNow svg{width:64px;border-radius:14px}
 .inst{width:100%;font-size:18px;padding:13px;margin-bottom:16px}.inst[hidden]{display:none}
@@ -252,7 +252,7 @@ textarea{height:90px;resize:none}
 <input type=file id=videoInput accept="video/*" multiple hidden>
 <div id=onb hidden><section id=onbKindS><h1 id=onbH1></h1><p id=onbSub>먼저 골라 주세요</p><button class="btn inst" hidden>⬇️ 앱 설치하기</button><div id=onbTwo><button id=onbDog></button><button id=onbCat></button></div><button class="btn gray" id=onbX hidden>✕ 그만두기</button></section>
 <section id=onbPick hidden><button id=onbBack2 class=onbB>‹ 뒤로</button><h1 id=onbH></h1><p>가장 닮은 친구를 골라 주세요</p><div id=onbGrid></div></section>
-<section id=onbName hidden><button id=onbBack class=onbB>‹ 다시 고르기</button><div id=onbFace></div><small id=onbKind></small><h1>이름이 뭐예요?</h1><input type=text id=onbIn maxlength=12 placeholder="막내 이름" autocomplete=off enterkeyhint=done><button class=btn id=onbGo disabled>시작하기</button></section></div>
+<section id=onbName hidden><button id=onbBack class=onbB>‹ 다시 고르기</button><div id=onbFace></div><em id=onbTip>밀어서 돌려 보세요</em><small id=onbKind></small><h1>이름이 뭐예요?</h1><input type=text id=onbIn maxlength=12 placeholder="막내 이름" autocomplete=off enterkeyhint=done><button class=btn id=onbGo disabled>시작하기</button></section></div>
 
 <script>
 const APPKEY='mydog.'
@@ -448,7 +448,8 @@ const O=('maltese poodle wpoodle gpoodle bpoodle mix nurung tanmix pom wpom bpom
 
 const BREED=(()=>{try{const v=JSON.parse(localStorage.getItem(APPKEY+'breed'));return BREEDS.some(b=>b.id==v)?v:'mix'}catch(e){return 'mix'}})()
 const CAT=!!CATS.find(o=>o.id==BREED)
-const DOG=(()=>{/*b*/
+/* 종류 하나의 3D 조각(몸, 머리, 꼬리, 다리)을 만드는 법을 돌려줌. 첫 화면 미리보기도 같은 것을 씀 */
+const petOf=(BREED=>{/*b*/
 /* 몸: c 털, b 배, ch 가슴, lg 다리, so 발, sad 등 무늬, sh 어깨 띠. 꼬리: t 종류, tc 색, tt 끝색. 주둥이: m 색, mw·mh·md 크기 */
 const DOGS={
  mix:{c:'fff3dc',ec:'8f5a35',sad:'c4834f',t:'flag',tc:'c4834f',tt:'fff3dc',m:'fffaf0',f(){F(262,128,136,162,'c4834f');T(262,136,'c4834f');SD(1,128,162,'c4834f');flop(-1,'f0dfc0',.5);flop(1,'8f5a35',.5)}},
@@ -562,7 +563,8 @@ const g2=DOG2.find(o=>o[0]==BREED);if(g2){const o=g2[5];DOGS[BREED]={c:o.c,b:o.b
   if(o.side)for(const s of[-1,1])for(let i=0;i<5;i++)box(s*.51,.24+(i&1)*.05,(i-2)*.27,.1,.7,.24,i&1?o.side:o.c);if(o.fz)box(0,.4,.56,1.14,.74,.4,o.fz)}}
 
 const K=CATS.find(o=>o.id==BREED);if(K)return {lid:(K.f||[]).reduce((a,q)=>q[0]<=185&&q[0]+q[2]>=185&&q[1]<=240&&q[1]+q[3]>=240?q[4]:a,K.c),body:()=>catBody(K),head:()=>catHead(K),tail:()=>catTail(K),leg:(x,z)=>catLeg(K,x,z)}
-return {lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})()
+return {lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})
+const DOG=petOf(BREED)
 /* ===== 고양이일 때 달라지는 것: 말, 울음소리, 골골송 ===== */
 const CATSAY=CAT?{'안녕! 잘 있었어? 💕':'야옹~ 왔냥? 💕','고마워! 💕':'고맙다냥! 💕','헤헤 좋아! 💕':'골골골… 좋다냥 💕','더 쓰다듬어 줘~ 🐾':'거기거기, 더 긁어 줘~ 🐾','기분 좋아 😊':'골골골… 😽','쪽! 💕':'쪽! 💕','또 던져줘! 🎾':'잡았다냥! 또 던져 봐 🧶','집이다! 🏠':'역시 집이 최고다냥 🏠','집이 최고야! 🏠':'여긴 다 내 자리다냥 🏠','쿨쿨… 💤':'식빵 굽는 중… 🍞💤','잘 잤다~ 😊':'하아암~ 잘 잤다냥','으응… 일어났어 😪':'으냥… 깨웠냥? 😾','소파가 제일 좋아 🛋️':'이 소파는 이제 내 거다냥 🛋️','냠냠! 🍖':'냠냠! 맛있다냥 🐟','뼈다귀다! 🦴':'생선이다냥! 🐟','공이다! 🔴':'공이다냥! 🔴','곰돌이다! 🧸':'쥐돌이 잡았다냥! 🐭','따뜻하다~ 🔥':'따끈따끈… 녹는다냥 🔥','배고파… 간식 선물해 줄래? 🥺':'배고프다냥… 간식 없냥? 🥺'}:{}
 /* 야옹: 입을 벌렸다 닫는 것처럼 소리 색이 열렸다 닫힘 */
@@ -2965,16 +2967,41 @@ try {
 const avatar=(b,bg=1)=>'<svg viewBox="0 0 512 512" shape-rendering="crispEdges">'+(bg?'<rect width="512" height="512" fill="#'+b.b+'"/>':'')+b.g.split(';').map(r=>{const [x,y,w,h,c]=r.split(',');return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#'+c+'"/>'}).join('')+'</svg>'
 const ONB={step:0,cat:0,pick:null,edit:false},byId=id=>BREEDS.find(b=>b.id==id)
 $('onbDog').innerHTML=avatar(byId('retriever'))+'<b>댕댕이</b>';$('onbCat').innerHTML=avatar(byId('c_cheese'))+'<b>냥이</b>'
+/* ---- 고른 친구를 3D로 보여 주기: 정면 → 좌우 → 위아래 → 한 바퀴. 밀면 직접 돌려 봄 ---- */
+const PV={id:null,g:null,bad:false,y:0,v:0,drag:null,t0:0,last:0,free:0}
+function pvInit(){const cv=document.createElement('canvas'),q=cv.getContext('webgl',{alpha:false,antialias:true});if(!q)throw Error('webgl');const sh=(t,s)=>{const a=q.createShader(t);q.shaderSource(a,s);q.compileShader(a);if(!q.getShaderParameter(a,q.COMPILE_STATUS))throw Error(q.getShaderInfoLog(a));return a},p=q.createProgram()
+ q.attachShader(p,sh(q.VERTEX_SHADER,`attribute vec3 pos,col;uniform vec3 piv,off,rot,cam;uniform vec2 f;uniform float yaw;varying vec3 c,w;
+void main(){c=col;w=pos;vec3 L=pos;float a=cos(rot.x),b=sin(rot.x);L=vec3(L.x,L.y*a-L.z*b,L.y*b+L.z*a);a=cos(rot.z);b=sin(rot.z);L=vec3(L.x*a-L.y*b,L.x*b+L.y*a,L.z);a=cos(rot.y);b=sin(rot.y);L=vec3(L.x*a+L.z*b,L.y,-L.x*b+L.z*a)+piv+off;a=cos(yaw);b=sin(yaw);L=vec3(L.x*a+L.z*b,L.y-cam.x,-L.x*b+L.z*a-cam.y);a=cos(cam.z);b=sin(cam.z);float y=L.y*a-L.z*b,z=-(L.y*b+L.z*a);gl_Position=vec4(L.x*f.x,y*f.y,z*1.02-.2,z);}`))
+ q.attachShader(p,sh(q.FRAGMENT_SHADER,`precision highp float;varying vec3 c,w;uniform float nz;void main(){vec3 k=floor(w*8.+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);gl_FragColor=vec4(c*(1.+(.16*r-.08)*nz),1.);}`))
+ q.linkProgram(p);if(!q.getProgramParameter(p,q.LINK_STATUS))throw Error('link');q.useProgram(p);q.enable(q.DEPTH_TEST);PV.buf=q.createBuffer();q.bindBuffer(q.ARRAY_BUFFER,PV.buf);['pos','col'].forEach((n,i)=>{const a=q.getAttribLocation(p,n);q.enableVertexAttribArray(a);q.vertexAttribPointer(a,3,q.FLOAT,false,24,i*12)})
+ PV.u={};for(const n of ['piv','off','rot','cam','f','yaw','nz'])PV.u[n]=q.getUniformLocation(p,n);PV.cv=cv;PV.g=q
+ cv.addEventListener('webglcontextlost',()=>{PV.g=null;PV.id=null;if(ONB.step==3)$('onbFace').innerHTML=avatar(ONB.pick)})
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);PV.drag=e.clientX};cv.onpointermove=e=>{if(PV.drag==null)return;PV.v=(e.clientX-PV.drag)*.014;PV.y+=PV.v;PV.drag=e.clientX;PV.free=performance.now()/1000+2.2};cv.onpointerup=cv.onpointercancel=()=>{PV.drag=null}}
+function pvOpen(b){if(PV.bad)return false;try{if(!PV.g)pvInit();const q=PV.g,ks=data,kh=SHADE,P=petOf(b.id),R={},part=(n,f)=>{const s=data.length/6;f();R[n]=[s,data.length/6-s]};data=[];SHADE=[.93,.98,.95,.9,.86,1.04]
+  try{part('body',P.body);part('head',P.head);part('tail',P.tail);let i=0;for(const x of [-.3,.3])for(const z of [-.45,.45])part('leg'+i++,()=>P.leg(x,z))
+   /* 바닥 그림자 */const n=parseInt(b.b,16),c=[n>>16,n>>8&255,n&255].map(v=>v/255*.86);part('sh',()=>{for(let k=0;k<36;k++)for(const [a,r] of [[0,0],[k,1],[k+1,1]])data.push(Math.sin(a/36*6.2832)*r*.92,0,Math.cos(a/36*6.2832)*r*1.12,...c)});PV.bg=[n>>16,n>>8&255,n&255].map(v=>v/255)
+   q.bindBuffer(q.ARRAY_BUFFER,PV.buf);q.bufferData(q.ARRAY_BUFFER,new Float32Array(data),q.STATIC_DRAW)}finally{data=ks;SHADE=kh}
+  PV.R=R;PV.y=PV.v=0;PV.free=0;PV.t0=performance.now()/1000;const run=PV.id;PV.id=b.id;const F=$('onbFace');if(PV.cv.parentNode!=F){F.innerHTML='';F.append(PV.cv)}if(!PV.on){PV.on=true;requestAnimationFrame(pvFrame)}return true}catch(e){PV.bad=true;console.error('preview',e.message);return false}}
+/* 동작 하나하나: k초 때의 고개(좌우 y, 위아래 x, 갸웃 z)와 몸 돌기 */
+function pvPose(k){const e=(a,b)=>{const u=Math.max(0,Math.min(1,(k-a)/(b-a)));return u*u*(3-2*u)},o={x:0,y:0,z:0,turn:0,walk:0}
+ o.y=.75*(e(1,1.6)-e(2.2,3))-.75*(e(2.2,3)-e(3.7,4.3));o.x=-.42*(e(4.6,5.1)-e(5.8,6.4))+.4*(e(5.8,6.4)-e(7.1,7.6));o.turn=e(7.9,10.7)*6.28319;o.walk=e(7.9,8.2)-e(10.4,10.7);o.z=.2*(e(11,11.4)-e(12,12.4));return o}
+function pvFrame(ms){const q=PV.g;if(!PV.id||!q||ONB.step!=3){PV.on=false;return}requestAnimationFrame(pvFrame);const T=ms/1000,dt=Math.min(.05,T-PV.last);PV.last=T;const cv=PV.cv,dp=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*dp),h=Math.round(cv.clientHeight*dp);if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ const own=PV.drag!=null||T<PV.free;if(own){PV.t0=T;if(PV.drag==null){PV.y+=PV.v;PV.v*=.93}}else{PV.y=Math.atan2(Math.sin(PV.y),Math.cos(PV.y));PV.y-=PV.y*Math.min(1,dt*5);if(Math.abs(PV.y)>.03)PV.t0=T}
+ const o=pvPose((T-PV.t0)%12.8),u=PV.u,fv=5*Math.min(1,w/h*1.02),wk=o.walk,ph=T*11;q.viewport(0,0,w,h);q.clearColor(...PV.bg,1);q.clear(q.COLOR_BUFFER_BIT|q.DEPTH_BUFFER_BIT);q.uniform2f(u.f,fv*h/w,fv);q.uniform3f(u.cam,2.1,8.6,.1);q.uniform1f(u.yaw,PV.y+o.turn)
+ const by=Math.abs(Math.sin(ph))*.05*wk,dr=(n,px,py,pz,ox=0,oy=0,oz=0,rx=0,ry=0,rz=0)=>{q.uniform3f(u.piv,px,py,pz);q.uniform3f(u.off,ox,oy,oz);q.uniform3f(u.rot,rx,ry,rz);q.drawArrays(q.TRIANGLES,...PV.R[n])}
+ q.uniform1f(u.nz,0);dr('sh',0,-.01,0);q.uniform1f(u.nz,.25);dr('body',0,0,0,0,by,0);dr('tail',0,0,0,Math.sin(T*7)*.13,by,0);dr('head',0,1.25,.6,0,by+Math.sin(T*2)*.012,0,o.x,o.y,o.z)
+ for(let i=0;i<4;i++){const f=(i==1||i==2)?ph:ph+Math.PI;dr('leg'+i,0,0,0,0,Math.max(0,Math.cos(f))*.13*wk,Math.sin(f)*.15*wk)}}
 function onbGo(step){pushLayer('onb');onbShow(step)}
-function onbShow(step){ONB.step=step;$('onb').hidden=!step;$('onbKindS').hidden=step!=1;$('onbPick').hidden=step!=2;$('onbName').hidden=step!=3;$('onb').scrollTop=0;sceneOn=!step
+function onbShow(step){ONB.step=step;if(step!=3)PV.id=null;$('onb').hidden=!step;$('onbKindS').hidden=step!=1;$('onbPick').hidden=step!=2;$('onbName').hidden=step!=3;$('onb').scrollTop=0;sceneOn=!step
  if(step==1){$('onbX').hidden=!ONB.edit;$('onbSub').hidden=ONB.edit;$('onbH1').textContent=ONB.edit?'어떤 친구로 바꿀까요?':'우리집 막내는 어떤 친구인가요?'}
  if(step==2){const G=$('onbGrid');G.innerHTML='';$('onbH').textContent=ONB.cat?'어떤 냥이인가요?':'어떤 댕댕이인가요?';let gp=null
   for(const b of BREEDS){if(!!b.cat!=!!ONB.cat)continue;if(b.gp&&b.gp!=gp){gp=b.gp;const h=document.createElement('h3');h.textContent=gp;G.append(h)}
    const e=document.createElement('button');e.dataset.id=b.id;e.innerHTML=avatar(b)+'<b>'+b.n+'</b>';e.classList.toggle('on',ONB.pick===b);e.onclick=()=>{ONB.pick=b;ONB.y=$('onb').scrollTop;onbGo(3)};G.append(e)}}
- if(step==3){const b=ONB.pick;$('onbFace').innerHTML=avatar(b);$('onbKind').textContent=b.n+' · '+b.t;const i=$('onbIn');if(!i.value&&LS.get('breed',null))i.value=LS.get('name','');onbOk()}}
+ if(step==3){const b=ONB.pick;if(!pvOpen(b))$('onbFace').innerHTML=avatar(b);$('onbKind').textContent=b.n+' · '+b.t;const i=$('onbIn');if(!i.value&&LS.get('breed',null))i.value=LS.get('name','');onbOk()}}
 function onbOk(){$('onbGo').disabled=!$('onbIn').value.trim()}
 $('onbDog').onclick=()=>{ONB.cat=0;onbGo(2)};$('onbCat').onclick=()=>{ONB.cat=1;onbGo(2)}
 $('onbIn').oninput=onbOk
+$('onbIn').onfocus=()=>$('onbName').classList.add('typing');$('onbIn').onblur=()=>$('onbName').classList.remove('typing')
 $('onbIn').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)$('onbGo').click()}
 $('onbBack').onclick=$('onbBack2').onclick=$('onbX').onclick=goBack
 $('onbGo').onclick=()=>{const n=$('onbIn').value.trim();if(!n)return
