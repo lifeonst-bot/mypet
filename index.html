@@ -931,7 +931,7 @@ function greet(t) {
     !kissStep(t / 1e3) && !fetchStep(t / 1e3) && idle(t / 1e3), petStep(t / 1e3), dirty = !0;
     return;
   }
-  (gStart == null || $("poster")) && (gStart = t);
+  (gStart == null || $("poster") && !window._pgo) && (gStart = t), t - greet.t > 70 && gStart < t && (gStart = Math.min(t, gStart + t - greet.t - 70)), greet.t = t;
   const s0 = (t - gStart) / 1e3, WS = 1.8, wE = 3.46 / WS, s = s0 < wE ? 0.5 + s0 * WS : s0 + 3.96 - wE, setLegs = (ph, amp) => {
     for (let k = 0; k < 4; k++) {
       const f = k == 1 || k == 2 ? ph : ph + Math.PI;
@@ -942,8 +942,8 @@ function greet(t) {
     dogZ = 2.4, dogY = 0, dogYaw = 0, setLegs(0, 0);
   else if (s < 3.96) {
     const k = (s - 0.5) / 3.46;
-    dogZ = 2.4 + 7.6 * ease(k);
-    const ph = (dogZ - 2.4) / 7.6 * Math.PI * 2 * 6, amp = Math.min(1, (k < 0.5 ? k : 1 - k) * 8);
+    dogZ = 2.4 + 7.6 * k * (1.5 - 0.5 * k * k);
+    const ph = (dogZ - 2.4) / 7.6 * Math.PI * 2 * 6, amp = Math.min(1, k < 0.5 ? k * 40 : (1 - k) * 8);
     setLegs(ph, amp), dogY = Math.abs(Math.sin(ph)) * 0.035 * amp, dogYaw = 0;
   } else if (s < 5.96) {
     dogZ = 10, dogY = 0, dogYaw *= 0.92, setLegs(0, 0);
@@ -3570,7 +3570,7 @@ const PST={};
 function hdSnap(){const x=SKY.x==null?2:SKY.x,k=x>=.6?'day':x>-.2?'dusk':'night',w=c.width,h=c.height;if(!HD.on||gDone||!started||ROOM.on)return;
  try{const v=document.createElement('canvas'),q=Math.min(1,540/w);v.width=w*q|0;v.height=h*q|0;v.getContext('2d').drawImage(c,0,0,v.width,v.height);v.toBlob(b=>{if(!b)return;const r=new FileReader;r.onload=()=>{let P=LS.get('posters',{});const n=LS.get('breed',0);if(P.v!=4||P.b!=n)P={v:4,b:n};P[k]=r.result;P.sun=sunTimes();P.s=screen.width/screen.height;if(!LS.set('posters',P))LS.set('posters',{v:4,b:n,sun:P.sun,s:P.s,[k]:r.result})};r.readAsDataURL(b)},'image/jpeg',.76)}catch(e){}}
 /* 준비가 끝난 첫 장면이 나오면 사진을 스르륵 걷음 */
-function hdShow(){const e=$('poster');if(!e||HD.wait||PST.gone)return;PST.gone=1;hdSnap();HD.on&&barTop();requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),200)}))}
+function hdShow(){const e=$('poster');if(!e||HD.wait||PST.gone)return;PST.gone=1;hdSnap();HD.on&&barTop();requestAnimationFrame(()=>requestAnimationFrame(()=>{window._pgo=1;e.style.opacity=0;setTimeout(()=>e.remove(),200)}))}
 
 if(g&&QS.get('hd')!='0')hdInit();
 </script>
