@@ -564,7 +564,7 @@ const g2=DOG2.find(o=>o[0]==BREED);if(g2){const o=g2[5];DOGS[BREED]={c:o.c,b:o.b
   if(o.side)for(const s of[-1,1])for(let i=0;i<5;i++)box(s*.51,.24+(i&1)*.05,(i-2)*.27,.1,.7,.24,i&1?o.side:o.c);if(o.fz)box(0,.4,.56,1.14,.74,.4,o.fz)}}
 
 const K=CATS.find(o=>o.id==BREED);if(K)return {fur:K.c,lid:(K.f||[]).reduce((a,q)=>q[0]<=185&&q[0]+q[2]>=185&&q[1]<=240&&q[1]+q[3]>=240?q[4]:a,K.c),body:()=>catBody(K),head:()=>catHead(K),tail:()=>catTail(K),leg:(x,z)=>catLeg(K,x,z)}
-return {fur:DOGS[BREED].c,lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})
+return {fur:DOGS[BREED].c,face:DOGS[BREED].hc||DOGS[BREED].c,lid:DOGS[BREED].lid||DOGS[BREED].hc||DOGS[BREED].c,body:()=>{dogBody(DOGS[BREED]);DOGS[BREED].body2&&DOGS[BREED].body2()},head:()=>dogHead(DOGS[BREED]),tail:()=>dogTail(DOGS[BREED]),leg:(x,z)=>dogLeg(DOGS[BREED],x,z)}})
 const DOG=petOf(BREED)
 /* ===== 고양이일 때 달라지는 것: 말, 울음소리, 골골송 ===== */
 const CATSAY=CAT?{'안녕! 잘 있었어? 💕':'야옹~ 왔냥? 💕','고마워! 💕':'고맙다냥! 💕','헤헤 좋아! 💕':'골골골… 좋다냥 💕','더 쓰다듬어 줘~ 🐾':'거기거기, 더 긁어 줘~ 🐾','기분 좋아 😊':'골골골… 😽','쪽! 💕':'쪽! 💕','또 던져줘! 🎾':'잡았다냥! 또 던져 봐 🧶','집이다! 🏠':'역시 집이 최고다냥 🏠','집이 최고야! 🏠':'여긴 다 내 자리다냥 🏠','쿨쿨… 💤':'식빵 굽는 중… 🍞💤','잘 잤다~ 😊':'하아암~ 잘 잤다냥','으응… 일어났어 😪':'으냥… 깨웠냥? 😾','소파가 제일 좋아 🛋️':'이 소파는 이제 내 거다냥 🛋️','냠냠! 🍖':'냠냠! 맛있다냥 🐟','뼈다귀다! 🦴':'생선이다냥! 🐟','공이다! 🔴':'공이다냥! 🔴','곰돌이다! 🧸':'쥐돌이 잡았다냥! 🐭','따뜻하다~ 🔥':'따끈따끈… 녹는다냥 🔥','배고파… 간식 선물해 줄래? 🥺':'배고프다냥… 간식 없냥? 🥺'}:{}
@@ -573,6 +573,17 @@ function meow(v=1){try{const a=ac||window.__ac;if(!a)return;if(a.state!=='runnin
  const e=a.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.8,t+.07);e.gain.linearRampToValueAtTime(1,t+D*.45);e.gain.exponentialRampToValueAtTime(.001,t+D);e.connect(out)
  for(const [f0,f1,f2,q,g0] of [[700,1500,650,3.2,1],[2100,2900,1900,6,.45]]){const b=a.createBiquadFilter(),h=a.createGain();b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f0*k,t);b.frequency.linearRampToValueAtTime(f1*k,t+D*.4);b.frequency.linearRampToValueAtTime(f2*k,t+D);h.gain.value=g0;b.connect(h).connect(e);const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(520*k,t);o.frequency.linearRampToValueAtTime(760*k,t+D*.35);o.frequency.linearRampToValueAtTime(470*k,t+D);o.connect(b);o.start(t);o.stop(t+D+.05)}}catch(x){}}
 function purr(){try{const a=ac||window.__ac;if(!a||a.state!=='running')return;const t=a.currentTime+.35,L=2.2,n=a.createBuffer(1,a.sampleRate*L|0,a.sampleRate),d=n.getChannelData(0);let lp=0;for(let i=0;i<d.length;i++){const s=i/a.sampleRate,p=(s*25)%1;lp+=((Math.random()*2-1)-lp)*.09;d[i]=lp*Math.exp(-p*5)*(.55+.45*Math.sin(s*Math.PI*1.8))*Math.min(1,s*4,(L-s)*3)}const s=a.createBufferSource(),g1=a.createGain();s.buffer=n;g1.gain.value=1.5*(LS.get('musicVol2',85)/85);s.connect(g1).connect(a.destination);s.start(t)}catch(x){}}
+/* ===== 무대 색: 아이 털색과 겹치지 않는 벽·길·마루 색을 고름 ===== */
+const stageOf=fur=>{const hx=c=>{const n=parseInt(c,16);return [n>>16,n>>8&255,n&255]},st=v=>v.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join(''),mx=(a,b,t)=>st(hx(a).map((v,i)=>v+(hx(b)[i]-v)*t))
+ const f=hx(fur),lum=(f[0]*.3+f[1]*.59+f[2]*.11)/255,sat=(Math.max(...f)-Math.min(...f))/255
+ /* 털: white 하양, dark 까망, grey 회색, warm 갈색·주황·크림 */
+ const k=lum>.88&&sat<.16?'white':lum<.38&&sat<.2?'dark':sat<.13||f[2]>f[0]?'grey':'warm'
+ const S={white:{wall:'6aa6de',path:['a7b4d2','98a6c8','b7c2dc'],room:'8fbfe6',floor:['a98a6c','b39476','9f8163','ae8f70','ba9c7e']},
+  dark:{wall:'ffd86e',path:['e9dcc4','ddcfb5','f2e7d2'],room:'ffe19a',floor:['dcc3a0','e3ccab','d3b995','dfc7a5','e8d3b5']},
+  grey:{wall:'ffb48f',path:lum>.66?['c79a78','bb8d6b','d2a886']:['eadbc2','decdb1','f3e6d0'],room:'ffcdb2',floor:['d9bd98','e0c6a3','cfb28c','dcc19d','e6ceae']},
+  warm:{wall:lum>.75?'62b4c6':'7fd6dc',path:lum>.7?['a7b4d2','98a6c8','b7c2dc']:['cfd6ea','c0c9e2','dde3f2'],room:lum>.75?'86c6d4':'a6e2e4',floor:lum>.75?['8f7a6e','98847a','877266','938074','9f8b80']:['bfcbe0','cad5e8','b4c1d8','c5d0e4','d2dcec']}}[k]
+ return {k,...S,fade:[.06,.2]}}
+const STG=stageOf(DOG.face||DOG.fur)
 let g = c.getContext("webgl"), p = g && g.createProgram();
 if (g) {
   const o = g.getUniformLocation.bind(g), M = /* @__PURE__ */ new WeakMap();
@@ -589,8 +600,8 @@ if (g) {
   };
   var shader = shader2;
   shader2(g.VERTEX_SHADER, `attribute vec3 pos,col;uniform vec4 cam;uniform vec4 off;uniform vec3 loc;uniform float rl,pt,cyy,scl;uniform vec2 f,nf;varying vec3 color,w;
-void main(){w=pos;color=col;float cy=cos(off.w),sy=sin(off.w);vec3 L=(pos+loc)*scl;float cp=cos(pt),sp=sin(pt);L=vec3(L.x,L.y*cp-L.z*sp,L.y*sp+L.z*cp);float cr=cos(rl),sr=sin(rl);L=vec3(L.x*cr-L.y*sr,L.x*sr+L.y*cr,L.z);vec3 P=vec3(L.x*cy+L.z*sy,L.y,-L.x*sy+L.z*cy)+off.xyz;vec3 a=P-vec3(cam.x,cyy,cam.y);float s=sin(cam.z),q=cos(cam.z),d=a.x*s-a.z*q,u=cos(cam.w),v=sin(cam.w),z=d*u+a.y*v;gl_Position=vec4((a.x*q+a.z*s)*f.x,(a.y*u-d*v)*f.y,z*nf.x-nf.y,z);}`), shader2(g.FRAGMENT_SHADER, `precision highp float;uniform float nz,al;uniform vec2 fg;uniform vec3 tint,fogc;varying vec3 color,w;
-void main(){vec3 k=floor(w*8.0+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);gl_FragColor=vec4(mix(color*(1.+(.16*r-.08)*nz)*tint,fogc,smoothstep(fg.x,fg.y,gl_FragCoord.w>0.?1./gl_FragCoord.w:0.)),al);}`), g.linkProgram(p), g.useProgram(p), g.uniform2f(g.getUniformLocation(p, "nf"), 1.001, 0.08), g.enable(g.DEPTH_TEST);
+void main(){w=pos;color=col;float cy=cos(off.w),sy=sin(off.w);vec3 L=(pos+loc)*scl;float cp=cos(pt),sp=sin(pt);L=vec3(L.x,L.y*cp-L.z*sp,L.y*sp+L.z*cp);float cr=cos(rl),sr=sin(rl);L=vec3(L.x*cr-L.y*sr,L.x*sr+L.y*cr,L.z);vec3 P=vec3(L.x*cy+L.z*sy,L.y,-L.x*sy+L.z*cy)+off.xyz;vec3 a=P-vec3(cam.x,cyy,cam.y);float s=sin(cam.z),q=cos(cam.z),d=a.x*s-a.z*q,u=cos(cam.w),v=sin(cam.w),z=d*u+a.y*v;gl_Position=vec4((a.x*q+a.z*s)*f.x,(a.y*u-d*v)*f.y,z*nf.x-nf.y,z);}`), shader2(g.FRAGMENT_SHADER, `precision highp float;uniform float nz,al;uniform vec2 bgf;uniform vec2 fg;uniform vec3 tint,fogc;varying vec3 color,w;
+void main(){vec3 k=floor(w*8.0+.001);float r=fract(sin(dot(k,vec3(12.99,78.23,32.17)))*43758.54);vec3 o=color*(1.+(.16*r-.08)*nz)*tint;o=mix(vec3(dot(o,vec3(.3,.59,.11))),o,1.-bgf.x);o=mix(o,fogc,bgf.y);gl_FragColor=vec4(mix(o,fogc,smoothstep(fg.x,fg.y,gl_FragCoord.w>0.?1./gl_FragCoord.w:0.)),al);}`), g.linkProgram(p), g.useProgram(p), g.uniform2f(g.getUniformLocation(p, "nf"), 1.001, 0.08), g.enable(g.DEPTH_TEST);
 }
 let data = [], seed = 75, R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 let SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
@@ -604,7 +615,7 @@ function box(x, y, z, a, b, d, h) {
     }
   });
 }
-let wood = "754029", leaf = "469649", cream = "ffdfac";
+let wood = "754029", leaf = "469649", cream = STG.wall;
 box(-24.5, -1, 0, 101, 1, 150, "83bf47");
 box(-24.5, -1, -137.5, 101, 1, 125, "83bf47");
 box(-24.5, -1, 137.5, 101, 1, 125, "83bf47");
@@ -648,7 +659,7 @@ for (let s of [-1, 1]) {
     }
   }
 }
-for (let i = 0; i < 30; i++) for (let j = -2; j <= 2; j++) box(j * 0.44, 0, 2.24 + i * 0.48, 0.44, 0.035, 0.48, ["e5bf84", "d5aa72", "efcf98"][Math.floor(R() * 3)]);
+for (let i = 0; i < 30; i++) for (let j = -2; j <= 2; j++) box(j * 0.44, 0, 2.24 + i * 0.48, 0.44, 0.035, 0.48, STG.path[Math.floor(R() * 3)]);
 function smallTree(x, z, h, seedN) {
   let sd = seedN * 9301 + 49297;
   const r2 = () => (sd = (sd * 9301 + 49297) % 233280) / 233280, V = 1, BARK = ["6b4a2b", "5e4025", "7a5532"], LEAF = ["3f8a3a", "4f9a3c", "5fae48", "478f3f", "6bb84e"];
@@ -750,6 +761,18 @@ SHADE = [0.9, 1, 0.95, 0.86, 0.8, 1.05];
 }
 SHADE = [0.69, 0.91, 0.76, 0.62, 0.55, 1.08];
 const ballEnd = data.length;
+const shadeStart = data.length, SHN = 5;
+for (let k = 0; k < SHN; k++) for (let i = 0; i < 28; i++) for (const [a, r] of [[0, 0], [i, 1], [i + 1, 1]]) data.push(Math.sin(a / 28 * 6.2832) * r * (1.02 - k * 0.11), 0, Math.cos(a / 28 * 6.2832) * r * (1.3 - k * 0.11), 0, 0, 0);
+const glowStart = data.length, GLN = 9;
+for (let k = 0; k < GLN; k++) for (let i = 0; i < 28; i++) for (const [a, r] of [[0, 0], [i, 1], [i + 1, 1]]) data.push(Math.sin(a / 28 * 6.2832) * r * (1.75 - k * 0.12), Math.cos(a / 28 * 6.2832) * r * (1.75 - k * 0.12), 0, 1, 1, 1);
+const bgFade = (x, y) => g.uniform2f(g.getUniformLocation(p, "bgf"), x, y);
+/* 발밑 그림자(k=1)와 뒤쪽 빛(k=0): 몇 겹을 옅게 겹쳐 가장자리가 부드러움 */
+function stageFx(k, x, y, z, yaw, s, al) {
+  const u = (n) => g.getUniformLocation(p, n);
+  g.enable(g.BLEND), g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA), g.depthMask(!1), g.uniform1f(u("al"), al), g.uniform1f(u("nz"), 0), g.uniform1f(u("scl"), s), g.uniform3f(u("loc"), 0, 0, 0), g.uniform3f(u("tint"), 1, 1, 1), g.uniform1f(u("rl"), 0), g.uniform1f(u("pt"), 0), g.uniform4f(u("off"), x, y, z, yaw);
+  k ? g.drawArrays(g.TRIANGLES, shadeStart / 6, SHN * 84) : g.drawArrays(g.TRIANGLES, glowStart / 6, GLN * 84);
+  g.depthMask(!0), g.disable(g.BLEND), g.uniform1f(u("al"), 1), g.uniform1f(u("nz"), 0.25), g.uniform1f(u("scl"), 1);
+}
 if (g) {
   let buf = window.MAINBUF = g.createBuffer();
   g.bindBuffer(g.ARRAY_BUFFER, buf), g.bufferData(g.ARRAY_BUFFER, new Float32Array(data), g.STATIC_DRAW), ["pos", "col"].forEach((n, i) => {
@@ -994,14 +1017,14 @@ function draw(t) {
     else if (dirty) {
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT), g.useProgram(p), bindMain(MAINBUF), g.uniform1f(g.getUniformLocation(p, "cyy"), CY), g.uniform1f(g.getUniformLocation(p, "scl"), 1), g.uniform1f(g.getUniformLocation(p, "al"), 1), g.uniform2f(g.getUniformLocation(p, "fg"), 19, 64), g.uniform4f(g.getUniformLocation(p, "cam"), X, Z, A, B), g.uniform3f(g.getUniformLocation(p, "tint"), ...SKY.tint), g.uniform3f(g.getUniformLocation(p, "fogc"), ...SKY.fog);
       const uo = g.getUniformLocation(p, "off"), un = g.getUniformLocation(p, "nz");
-      g.uniform1f(un, 1), g.uniform4f(uo, 0, 0, 0, 0), g.drawArrays(g.TRIANGLES, 0, cloudStart / 6), g.uniform1f(un, 0.15);
+      g.uniform1f(un, 1), g.uniform4f(uo, 0, 0, 0, 0), bgFade(...STG.fade), g.drawArrays(g.TRIANGLES, 0, cloudStart / 6), g.uniform1f(un, 0.15);
       for (const k of [0, -80])
         g.uniform4f(uo, cloudX + k, 0, 0, 0), g.drawArrays(g.TRIANGLES, cloudStart / 6, (dogStart - cloudStart) / 6);
       g.uniform1f(un, 1);
       const DS = 1, usc = g.getUniformLocation(p, "scl"), utd = g.getUniformLocation(p, "tint");
       g.uniform3f(utd, 1, 1, 1), g.uniform1f(usc, DS), g.uniform1f(un, 0.25), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw);
       const ul = g.getUniformLocation(p, "loc");
-      g.uniform3f(ul, 0, 0, 0), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6);
+      bgFade(0, 0), stageFx(0, dogX - Math.sin(A) * -0.9, 1.25, dogZ - Math.cos(A) * 0.9, -A, 1, SKY.night ? 0.035 : 0.075), stageFx(1, dogX, 0.05, dogZ, dogYaw, 1, 0.1), g.uniform1f(usc, DS), g.uniform1f(un, 0.25), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw), g.uniform3f(ul, 0, 0, 0), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6);
       {
         const ur2 = g.getUniformLocation(p, "rl"), upt = g.getUniformLocation(p, "pt");
         g.uniform4f(uo, dogX + Math.sin(dogYaw) * HZ * DS, dogY + HP * DS, dogZ + Math.cos(dogYaw) * HZ * DS, dogYaw + headYaw), g.uniform3f(ul, ...headLoc), g.uniform1f(ur2, headRoll), g.uniform1f(upt, headPitch), g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6), g.uniform1f(ur2, 0), g.uniform1f(upt, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw);
@@ -2361,11 +2384,11 @@ function roomBuild() {
       const x = -W + (i + 0.5) * W * 2 / 14;
       for (; z < L; ) {
         const l = Math.min(L - z, 1.2 + r() * 1.6);
-        box(x, -0.1, z + l / 2, W * 2 / 14 - 0.015, 0.1, l - 0.015, pk(["b98652", "c4915b", "ad7b49", "bd8a55", "c99862"])), z += l;
+        box(x, -0.1, z + l / 2, W * 2 / 14 - 0.015, 0.1, l - 0.015, pk(STG.floor)), z += l;
       }
     }
     box(0, -0.14, 0, W * 2, 0.05, L * 2, "7a5230");
-    const wl = (x, y, z, w, h, d) => box(x, y, z, w, h, d, "f3e4c8");
+    const wl = (x, y, z, w, h, d) => box(x, y, z, w, h, d, STG.room);
     wl(0, 0, -L - 0.1, W * 2 + 0.4, H, 0.2), wl(-W - 0.1, 0, 0, 0.2, H, L * 2), box(0, H, 0, W * 2 + 0.4, 0.15, L * 2 + 0.4, "e9d6b4"), wl(W + 0.1, 0, 0, 0.2, 1.35, L * 2), wl(W + 0.1, 2.95, 0, 0.2, H - 2.95, L * 2), wl(W + 0.1, 1.35, -3.15, 0.2, 1.6, 2.5), wl(W + 0.1, 1.35, 2.7, 0.2, 1.6, 3.4), wl(-2.85, 0, L + 0.1, 4.3, H, 0.2), wl(2.85, 0, L + 0.1, 4.3, H, 0.2), wl(0, 2.45, L + 0.1, 1.5, H - 2.45, 0.2);
     for (const x of [-1.5, 1.5]) ;
     for (let i = 0; i < 5; i++) box(0, H - 0.22, -L + 0.9 + i * 1.8, W * 2, 0.22, 0.24, "8a5a34");
@@ -2876,7 +2899,7 @@ function roomDraw(T) {
   const fl = 0.98 + Math.sin(T * 7) * 0.012 + Math.sin(T * 11.3) * 0.01, TN = n ? [0.86 * fl, 0.72 * fl, 0.6 * fl] : SKY.dark ? [1 * fl, 0.9 * fl, 0.8 * fl] : [1, 0.98, 0.95], dr = (q, x, y, z, yw = 0, k = 1, pt = 0, rl = 0) => {
     g.uniform1f(us, k), g.uniform4f(uo, x, y, z, yw), g.uniform1f(up, pt), g.uniform1f(ur, rl), g.drawArrays(g.TRIANGLES, q[0], q[1]);
   };
-  g.uniform3f(ut, ...TN), dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5), g.uniform1f(m1("nz"), 0.1), g.uniform3f(ut, 1.15, 1.1, 1);
+  g.uniform3f(ut, ...TN), bgFade(STG.fade[0], n ? 0.03 : 0.17), dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5), bgFade(0, 0), g.uniform1f(m1("nz"), 0.1), g.uniform3f(ut, 1.15, 1.1, 1);
   for (let i = 0; i < 15; i++) {
     const u = (T * 1.3 + i * 0.37) % 1, x = -0.44 + i % 5 * 0.22 + Math.sin(T * 5 + i * 2) * 0.04;
     dr(P.fire[u < 0.3 ? 2 : u < 0.65 ? 1 : 0], x * (1 - u * 0.45), 0.17 + u * 0.5, -ROOM.L + 0.78 + i % 2 * 0.05, Math.sin(T * 3 + i) * 0.3, 1.35 * (1 - u * 0.7));
@@ -2885,7 +2908,7 @@ function roomDraw(T) {
   const DS = 0.5, nap = ROOM.act && ROOM.act.k == "bed" && ROOM.act.i >= ROOM.act.P.length && ROOM.act.t > 0.7, hd = () => {
     g.uniform1f(us, DS), g.uniform4f(uo, dogX + Math.sin(dogYaw) * HZ * DS, dogY + HP * DS, dogZ + Math.cos(dogYaw) * HZ * DS, dogYaw + headYaw), g.uniform3f(ul, ...headLoc), g.uniform1f(ur, headRoll), g.uniform1f(up, headPitch);
   }, lum = n ? 0.92 : 1;
-  g.uniform3f(ut, lum, lum * 0.98, lum * 0.94), nap && (hd(), g.drawArrays(g.TRIANGLES, ...P.lid)), bindMain(MAINBUF), g.uniform1f(m1("nz"), 0.25), g.uniform1f(us, DS), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw), g.uniform3f(ul, 0, 0, 0), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6);
+  g.uniform3f(ut, lum, lum * 0.98, lum * 0.94), nap && (hd(), g.drawArrays(g.TRIANGLES, ...P.lid)), bindMain(MAINBUF), stageFx(1, dogX, 0.045, dogZ, dogYaw, DS, 0.1), g.uniform3f(ut, lum, lum * 0.98, lum * 0.94), g.uniform1f(m1("nz"), 0.25), g.uniform1f(us, DS), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw), g.uniform3f(ul, 0, 0, 0), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6);
   for (let k = 0; k < 4; k++)
     g.uniform3f(ul, ...legLoc[k]), g.drawArrays(g.TRIANGLES, (legStart + k * LEGF) / 6, LEGF / 6);
   hd(), g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform3f(ul, 0, 0, 0), g.uniform1f(us, 1);
