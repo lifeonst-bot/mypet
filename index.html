@@ -1050,7 +1050,7 @@ function draw(t) {
       ok(x, Z) && (X = x), ok(X, z) && (Z = z), dirty = !0;
     }
     if (greet(t), dirty && !g)
-      paint(), dirty = !1;
+      paint(), hdShow(), dirty = !1;
     else if (dirty) {
       HD.on ? hdYard(t / 1e3) : g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT), g.useProgram(p), bindMain(MAINBUF), g.uniform1f(g.getUniformLocation(p, "cyy"), CY), g.uniform1f(g.getUniformLocation(p, "scl"), 1), g.uniform1f(g.getUniformLocation(p, "al"), 1), g.uniform2f(g.getUniformLocation(p, "fg"), 19, 64), g.uniform4f(g.getUniformLocation(p, "cam"), X, Z, A, B), g.uniform3f(g.getUniformLocation(p, "tint"), ...SKY.tint), g.uniform3f(g.getUniformLocation(p, "fogc"), ...SKY.fog);
       const uo = g.getUniformLocation(p, "off"), un = g.getUniformLocation(p, "nz");
