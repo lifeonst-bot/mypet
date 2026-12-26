@@ -1,4 +1,4 @@
-// 우리 강아지 앱 설치용 서비스 워커: 저장해 둔 앱을 바로 열고, 그 사이 새 버전이 있는지 확인해 받아 둠
+// 우리집막내 앱 설치용 서비스 워커: 저장해 둔 앱을 바로 열고, 그 사이 새 버전이 있는지 확인해 받아 둠
 const C = 'mydog-v1';
 let U = Promise.resolve(false);
 const tag = r => r && (r.headers.get('etag') || r.headers.get('last-modified'));

@@ -1,6 +1,6 @@
 {
-  "name": "우리 강아지",
-  "short_name": "우리 강아지",
+  "name": "우리집막내",
+  "short_name": "우리집막내",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
