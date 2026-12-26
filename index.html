@@ -191,6 +191,7 @@ textarea{height:90px;resize:none}
 #onbIn{display:block;width:100%;margin:16px 0 14px;padding:15px;font:inherit;font-size:22px;text-align:center;color:#4a2f1a;background:#fff;border:3px solid #d9bf94;border-radius:14px;outline:0;-webkit-user-select:text;user-select:text}#onbIn:focus{border-color:#5d9c35}#onbGo{width:100%;font-size:20px;padding:15px;border-radius:14px}
 #breedNow{display:flex;align-items:center;gap:12px;margin-bottom:10px}#breedNow svg{width:64px;border-radius:14px}
 .inst{width:100%;font-size:18px;padding:13px;margin-bottom:16px}.inst[hidden]{display:none}
+#onbTip[hidden]{display:none}
 </style></head><body>
 <canvas id=c></canvas>
 <div id=title><span id=titleText></span><span id=candleMark hidden>🕯️</span><span id=xlights></span></div>
@@ -2997,7 +2998,7 @@ function onbShow(step){ONB.step=step;if(step!=3)PV.id=null;$('onb').hidden=!step
  if(step==2){const G=$('onbGrid');G.innerHTML='';$('onbH').textContent=ONB.cat?'어떤 냥이인가요?':'어떤 댕댕이인가요?';let gp=null
   for(const b of BREEDS){if(!!b.cat!=!!ONB.cat)continue;if(b.gp&&b.gp!=gp){gp=b.gp;const h=document.createElement('h3');h.textContent=gp;G.append(h)}
    const e=document.createElement('button');e.dataset.id=b.id;e.innerHTML=avatar(b)+'<b>'+b.n+'</b>';e.classList.toggle('on',ONB.pick===b);e.onclick=()=>{ONB.pick=b;ONB.y=$('onb').scrollTop;onbGo(3)};G.append(e)}}
- if(step==3){const b=ONB.pick;if(!pvOpen(b))$('onbFace').innerHTML=avatar(b);$('onbKind').textContent=b.n+' · '+b.t;const i=$('onbIn');if(!i.value&&LS.get('breed',null))i.value=LS.get('name','');onbOk()}}
+ if(step==3){const b=ONB.pick;const flat=!pvOpen(b);if(flat)$('onbFace').innerHTML=avatar(b);$('onbTip').hidden=flat;$('onbFace').style.background='#'+b.b;$('onbKind').textContent=b.n+' · '+b.t;const i=$('onbIn');if(!i.value&&LS.get('breed',null))i.value=LS.get('name','');onbOk()}}
 function onbOk(){$('onbGo').disabled=!$('onbIn').value.trim()}
 $('onbDog').onclick=()=>{ONB.cat=0;onbGo(2)};$('onbCat').onclick=()=>{ONB.cat=1;onbGo(2)}
 $('onbIn').oninput=onbOk
