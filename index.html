@@ -48,6 +48,7 @@ image-rendering:pixelated}
 @keyframes rain{to{transform:translate(-30px,110vh)}}
 .flash{position:absolute;inset:0;background:#fff;animation:flash .6s forwards}
 @keyframes flash{0%,40%{opacity:.75}20%,100%{opacity:0}}
+body.walking .drop,body.walking .flash{display:none}
 .flake{position:absolute;top:-40px;font-size:20px;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
 .balloon{position:absolute;bottom:-90px;font-size:44px;animation:rise linear forwards}
@@ -84,7 +85,7 @@ input[type=date]{width:100%;border:3px solid #1d140c;border-radius:6px;padding:1
 .k2{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .k2{background:#e6d8bf}
 #roomBtn{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:calc(168px + env(safe-area-inset-bottom));z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid #fff9;background:#132f3899;font-size:28px;padding:0}
-body.inroom #roomBtn{display:none!important}
+body.walking #roomBtn,body.inroom #roomBtn{display:none!important}
 #walkHome{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:6;width:50px;height:46px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:22px;border-radius:6px;padding:0}
 @keyframes kturn{0%,25%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 @keyframes gul{50%{box-shadow:0 0 18px 6px #ffd23f}}
@@ -104,8 +105,14 @@ body.inroom #pad{bottom:calc(40px + env(safe-area-inset-bottom))}
 .gr{background:#ffffff12;border-radius:11px}
 @keyframes xin{from{transform:translateX(-50%) scale(.4);opacity:0}}
 body.fw #toast{bottom:auto!important;top:calc(66px + env(safe-area-inset-top))!important}
+body.walking.fw #pad{bottom:calc(150px + env(safe-area-inset-bottom))}
+@media(orientation:landscape){body.walking.fw #pad{bottom:calc(128px + env(safe-area-inset-bottom))}
+}
 body.fw #title,body.fw #ballBtn,body.fw #walkHome,body.fw #fsBtn{display:none!important}
 #mapFade{position:fixed;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity .17s}
+body.walking #walkHome{display:block}
+body.walking #bar,body.walking #ballBtn,body.walking #kissBtn,body.walking #tip{display:none!important}
+body.walking #pad{bottom:calc(40px + env(safe-area-inset-bottom))}
 .sw{display:inline-block;width:38px;height:38px;background:linear-gradient(var(--t) 0 30%,var(--s) 30%);border:2px solid #0005;vertical-align:middle}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @keyframes swing{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-30px,-34px) rotate(-14deg)}50%{transform:translate(-70px,10px) rotate(-30deg)}75%{transform:translate(-30px,24px) rotate(-10deg)}100%{transform:translate(0,0) rotate(0)}}
@@ -296,7 +303,7 @@ input[type=range]{accent-color:#2f9a7b}.meter{background:#f0e3d2!important;borde
 <section id=onbPick hidden><button id=onbBack2 class=onbB>‹ 뒤로</button><h1 id=onbH></h1><p>가장 닮은 친구를 골라 주세요</p><div id=onbGrid></div></section>
 <section id=onbName hidden><button id=onbBack class=onbB>‹ 다시 고르기</button><div id=onbFace></div><em id=onbTip>밀어서 돌려 보세요</em><small id=onbKind></small><h1>이름이 뭐예요?</h1><input type=text id=onbIn maxlength=12 placeholder="막내 이름" autocomplete=off enterkeyhint=done><button class=btn id=onbGo disabled>시작하기</button></section></div>
 
-<style>#poster{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#4a97de,#cfe4f3 52%,#7fa65a 56%,#5f8a3c);background-size:cover;background-position:center;transition:opacity .16s linear;overflow:hidden}</style><div id=poster></div><script>(()=>{const e=document.getElementById('poster'),L=k=>{try{return JSON.parse(localStorage.getItem('mydog.'+k))}catch(_){return null}},P=L('posters')||{},q=new URLSearchParams(location.search).get('hour'),d=new Date,s=P.sun||{rise:6.8,set:18},h=q!=null?+q:d.getHours()+d.getMinutes()/60,x=L('autoSky')===false?9:Math.min(h-s.rise,s.set-h),k=x>=.6?'day':x>-.2?'dusk':'night';if(L('hd')===0){e.remove();return}const ok=P.v==3&&P.b==(L('breed')||0)&&Math.abs((P.r||0)-innerWidth/innerHeight)<.06,dim=()=>{if(k!='day')e.style.filter='brightness('+(k=='night'?.34:.8)+') saturate('+(k=='night'?.8:1)+')'};if(ok&&P[k])e.style.backgroundImage='url('+P[k]+')';else if(ok&&P.day){e.style.backgroundImage='url('+P.day+')';dim()}else{e.style.background='#52aff6';e.innerHTML='<svg viewBox="0 0 180 180" shape-rendering="crispEdges" style="position:absolute;left:50%;top:50%;width:62vmin;transform:translate(-50%,-50%)"><path fill="#7ec850" d="M0 0h180v180h-180z"/><path fill="#fff" d="M40 45h100v95h-100z"/><path fill="#ebe4d6" d="M22 55h20v60h-20z"/><path fill="#ebe4d6" d="M138 55h20v60h-20z"/><path fill="#222" d="M62 78h14v16h-14z"/><path fill="#222" d="M104 78h14v16h-14z"/><path fill="#222" d="M82 102h16v11h-16z"/><path fill="#d33a3a" d="M40 140h100v14h-100z"/></svg>'}
+<style>#poster{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#4a97de,#cfe4f3 52%,#7fa65a 56%,#5f8a3c);background-size:cover;background-position:center;transition:opacity .16s linear;overflow:hidden}</style><div id=poster></div><script>(()=>{const e=document.getElementById('poster'),L=k=>{try{return JSON.parse(localStorage.getItem('mydog.'+k))}catch(_){return null}},P=L('posters')||{},q=new URLSearchParams(location.search).get('hour'),d=new Date,s=P.sun||{rise:6.8,set:18},h=q!=null?+q:d.getHours()+d.getMinutes()/60,x=L('autoSky')===false?9:Math.min(h-s.rise,s.set-h),k=x>=.6?'day':x>-.2?'dusk':'night';if(L('hd')===0){e.remove();return}const bc=(L('bar')||{})[k],bm=document.querySelector('meta[name=theme-color]');const ok=P.v==3&&P.b==(L('breed')||0)&&Math.abs((P.r||0)-innerWidth/innerHeight)<.06,dim=()=>{if(k!='day')e.style.filter='brightness('+(k=='night'?.34:.8)+') saturate('+(k=='night'?.8:1)+')'};if(bc&&bm&&(ok||0))bm.content=bc;if(ok&&P[k])e.style.backgroundImage='url('+P[k]+')';else if(ok&&P.day){e.style.backgroundImage='url('+P.day+')';dim()}else{e.style.background='#52aff6';e.innerHTML='<svg viewBox="0 0 180 180" shape-rendering="crispEdges" style="position:absolute;left:50%;top:50%;width:62vmin;transform:translate(-50%,-50%)"><path fill="#7ec850" d="M0 0h180v180h-180z"/><path fill="#fff" d="M40 45h100v95h-100z"/><path fill="#ebe4d6" d="M22 55h20v60h-20z"/><path fill="#ebe4d6" d="M138 55h20v60h-20z"/><path fill="#222" d="M62 78h14v16h-14z"/><path fill="#222" d="M104 78h14v16h-14z"/><path fill="#222" d="M82 102h16v11h-16z"/><path fill="#d33a3a" d="M40 140h100v14h-100z"/></svg>'}
 /* 무늬 만들기는 앱 코드를 읽는 동안 뒤에서 미리 시작 */
 try{const n=window.__nz={},u=URL.createObjectURL(new Blob(["function hdNoiseData(){const N=512,D=new Uint8Array(N*N*4);let s=77;const r=()=>(s=s*16807%2147483647)/2147483647,F=new Float32Array(N*N);let am=.5,tot=0;for(let c=4;c<=256;c*=2){const L=new Float32Array(c*c);for(let i=0;i<c*c;i++)L[i]=r();const k=c/N;for(let y=0;y<N;y++){const v=y*k,y0=v|0,fy=v-y0,b=fy*fy*(3-2*fy),r0=y0*c,r1=(y0+1)%c*c;for(let x=0;x<N;x++){const u=x*k,x0=u|0,fx=u-x0,a=fx*fx*(3-2*fx),x1=(x0+1)%c;F[y*N+x]+=am*((L[r0+x0]*(1-a)+L[r0+x1]*a)*(1-b)+(L[r1+x0]*(1-a)+L[r1+x1]*a)*b)}}tot+=am;am*=.55}\n const C=9,P=[];for(let i=0;i<C*C;i++)P.push([.12+r()*.76,.12+r()*.76,r()]);const W=new Float32Array(N*N);for(let i=0;i<N*N;i++)W[i]=r();\n for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,w=(F[i]/tot-.5)*.5,u=x/N*C+w*.35,v=y/N*C+w*.35,cx=Math.floor(u),cy=Math.floor(v);let a=99,b=99,id=0,ax=0,ay=0,bx=0,by=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const o=P[((cy+q+C)%C)*C+(cx+p+C)%C],dx=cx+p+o[0]-u,dy=cy+q+o[1]-v,d=dx*dx+dy*dy;if(d<a){b=a;bx=ax;by=ay;a=d;ax=dx;ay=dy;id=o[2]}else if(d<b){b=d;bx=dx;by=dy}}\n  const l=Math.sqrt((bx-ax)*(bx-ax)+(by-ay)*(by-ay))||1,e=((ax+bx)*(bx-ax)+(ay+by)*(by-ay))/2/l,g0=(W[i]*2+W[y*N+(x+1)%N]+W[((y+1)%N)*N+x])/4;D[i*4]=Math.max(0,Math.min(255,((F[i]/tot-.5)*1.7+.5)*255));D[i*4+1]=g0*255;D[i*4+2]=Math.min(255,e*2.2*255);D[i*4+3]=id*255}return D};const D=hdNoiseData();postMessage(D,[D.buffer])"],{type:'text/javascript'})),W=new Worker(u);W.onmessage=v=>{n.d=v.data;W.terminate();URL.revokeObjectURL(u);n.f&&n.f(n.d)}}catch(_){window.__nz=null}
 setTimeout(()=>{const p=document.getElementById('poster');p&&p.remove()},9000)})()</script>
@@ -2954,15 +2961,13 @@ if (location.protocol == "https:" && "serviceWorker" in navigator) {
   }), S.register("sw.js").catch(() => {
   }), S.controller && S.controller.postMessage("upd");
 }
-function updateBarColor() {
-  try {
-    const m = document.querySelector("meta[name=theme-color]"), bg = $("sky").style.background || "", c = (bg.match(/#[0-9a-f]{6}|rgb\([^)]*\)/i) || ["#52aff6"])[0];
-    m && m.content !== c && (m.content = c);
-  } catch {
-  }
-}
+/* 폰 위쪽 시계줄 색: 지금 화면에 그려진 맨 윗줄 색을 직접 읽어서 맞춤 (하늘, 방, 산책, 게임 모두) */
+const TB={k:'',t:0,n:0};
+function barTop(){try{const w=c.width,o=new Uint8Array(w*4),f=g.getParameter(g.FRAMEBUFFER_BINDING);g.bindFramebuffer(g.FRAMEBUFFER,null);g.readPixels(0,c.height-1,w,1,g.RGBA,g.UNSIGNED_BYTE,o);g.bindFramebuffer(g.FRAMEBUFFER,f);let r=0,v=0,b=0,a=0;for(let i=0;i<w;i+=8){r+=o[i*4];v+=o[i*4+1];b+=o[i*4+2];a+=o[i*4+3]}const n=Math.ceil(w/8);if(a/n<200)return 0;const h='#'+[r,v,b].map(q=>Math.round(q/n).toString(16).padStart(2,'0')).join(''),m=document.querySelector('meta[name=theme-color]');if(m&&m.content!==h)m.content=h;if(!ROOM.on&&!/\b(walking|building|karting|gunning|mobing|xrun|soc|tag|kinder)\b/.test(document.body.className)&&HD.on){const x=SKY.x==null?2:SKY.x,k=x>=.6?'day':x>-.2?'dusk':'night',B=LS.get('bar',{});if(B[k]!=h){B[k]=h;LS.set('bar',B)}}return 1}catch(e){return 0}}
+function updateBarColor(){if(!g){try{const m=document.querySelector('meta[name=theme-color]'),q=(($('sky').style.background||'').match(/#[0-9a-f]{6}|rgb\([^)]*\)/i)||['#52aff6'])[0];if(m&&m.content!==q)m.content=q}catch(e){}return}
+ if(document.getElementById('poster')||typeof HD=='undefined'||HD.wait||document.hidden)return;const k=document.body.className+ROOM.on,T=performance.now();if(k!=TB.k){TB.k=k;TB.n=5}if(TB.n>0||T-TB.t>2500)requestAnimationFrame(()=>{if(barTop()){TB.n--;TB.t=T}})}
 updateBarColor();
-setInterval(updateBarColor, 2e3);
+setInterval(updateBarColor, 700);
 function xmasOn() {
   const q = new URLSearchParams(location.search).get("xmas");
   if (q) return q == "1";
@@ -3380,7 +3385,7 @@ const PST={};
 function hdSnap(){const x=SKY.x==null?2:SKY.x,k=x>=.6?'day':x>-.2?'dusk':'night',w=c.width,h=c.height;if(!HD.on||gDone||!started||ROOM.on)return;
  try{const v=document.createElement('canvas'),q=Math.min(1,540/w);v.width=w*q|0;v.height=h*q|0;v.getContext('2d').drawImage(c,0,0,v.width,v.height);v.toBlob(b=>{if(!b)return;const r=new FileReader;r.onload=()=>{let P=LS.get('posters',{});const n=LS.get('breed',0);if(P.v!=3||P.b!=n)P={v:3,b:n};P[k]=r.result;P.sun=sunTimes();P.r=innerWidth/innerHeight;LS.set('posters',P)};r.readAsDataURL(b)},'image/jpeg',.76)}catch(e){}}
 /* 준비가 끝난 첫 장면이 나오면 사진을 스르륵 걷음 */
-function hdShow(){const e=$('poster');if(!e||HD.wait||PST.gone)return;PST.gone=1;hdSnap();requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),200)}))}
+function hdShow(){const e=$('poster');if(!e||HD.wait||PST.gone)return;PST.gone=1;hdSnap();HD.on&&barTop();requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),200)}))}
 
 if(g&&LS.get('hd',1)&&QS.get('hd')!='0')hdInit();
 {const b=$('hdSet');if(b){b.textContent=!g?'이 기기는 3D가 안 돼요':LS.get('hd',1)?'✨ 최상 (누르면 가볍게)':'🍃 가볍게 (누르면 최상)';b.onclick=()=>{if(!g)return;LS.set('hd',LS.get('hd',1)?0:1);LS.set('hdlv',0);location.reload()}}}
