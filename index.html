@@ -2581,7 +2581,7 @@ function roomBuild() {
     for (const y of [0.2, 1.35]) rb(0.62, y, 0, 0.92, 0.85, 0.12, "8a4f24");
     rb(1.1, 1.1, -0.08, 0.08, 0.08, 0.1, "ffd454");
   });
-  P.door = DR, P.fire = ["ff7a1a", "ffb52e", "ffe27a"].map((c, i) => part(() => rb(0, 0, 0, 0.2 - 0.04 * i, 0.34 - 0.06 * i, 0.16 - 0.03 * i, c))), P.lt = ["ff3b3b", "ffd23f", "29b6f6", "66ff7a", "ff7fd0"].map((c) => part(() => rb(0, 0, 0, 0.09, 0.09, 0.09, c))), P.lid = part(() => {
+  P.door = DR, P.vac = part(HD.vacFn), P.fire = ["ff7a1a", "ffb52e", "ffe27a"].map((c, i) => part(() => rb(0, 0, 0, 0.2 - 0.04 * i, 0.34 - 0.06 * i, 0.16 - 0.03 * i, c))), P.lt = ["ff3b3b", "ffd23f", "29b6f6", "66ff7a", "ff7fd0"].map((c) => part(() => rb(0, 0, 0, 0.09, 0.09, 0.09, c))), P.lid = part(() => {
     for (const s of [-1, 1])
       box(s * 0.26, 0.05, 0.715, 0.31, 0.34, 0.09, DOG.lid), box(s * 0.26, 0.16, 0.765, 0.22, 0.045, 0.03, "2b1d18");
   }), P.toy = [part(() => {
@@ -2820,6 +2820,36 @@ async function roomPics() {
 function doorSnd() {
   funTone(150, 95, 0.16, 0.2), setTimeout(() => funTone(880, 880, 0.22, 0.1), 120), setTimeout(() => funTone(1175, 1175, 0.35, 0.1), 260);
 }
+/* ==== 로봇 청소기: 거실을 혼자 돌아다니다 가끔 아이와 콩 부딪힘. 아이는 펄쩍 놀람 ==== */
+const VAC={x:-4.45,z:1.2,yaw:1.571,want:0,st:'go',t:0,t0:0,on:0,nx:0,cd:0,n:-1}
+const VACL=CAT?['하아악! 깜짝이야! 🙀','야옹!! 넌 누구야? 😾','꼬리 밟을 뻔했잖아! 💢','엄마야! 저거 움직여! 😱','으악! 날 따라오지 마~ 🐾','냥펀치 맛 좀 볼래? 👊']:['으악! 깜짝이야! 😱','엄마야! 넌 누구야? 😨','멍멍! 저리 가~ 💢','꼬리 빨아들이지 마! 😭','내 발 밟을 뻔했잖아! 🐾','청소기가 날 따라와! 😱']
+const VACB=CAT?['쿨쿨… 냐앙!? 깜짝이야! 🙀','자는데 누구야~ 😾']:['쿨쿨… 으악!? 깜짝이야! 😱','자는데 누구야~ 😵']
+function vacReset(){Object.assign(VAC,{x:-4.45,z:1.2,yaw:1.571,st:'go',t:0,on:0,t0:performance.now()/1000+3.5,nx:performance.now()/1000+9,cd:0})}
+/* 갈 수 있는 바닥: 가구, 방석, 밥그릇, 벽난로 받침돌은 피함 */
+function vacFree(x,z){const b=RSPOT.bed,a=(x-b[0])/1.14,c=(z-b[1])/1.02;return rFree(x,z,.27)&&a*a+c*c>1&&!(Math.abs(x-RSPOT.bowl[0]-.55)<.62&&Math.abs(z-RSPOT.bowl[1])<.84)&&!(Math.abs(x)<1.52&&z<-2.74)}
+function vacStep(T,dt){const V=VAC,D=ROOM.D;dt=Math.min(dt,.05);if(!V.on){if(T<V.t0)return;V.on=1;funTone(660,660,.12,.06);setTimeout(()=>funTone(990,990,.16,.06),130)}
+ const a=ROOM.act,k=a&&a.k,move=(s,w)=>{const x=V.x+Math.sin(w)*s,z=V.z+Math.cos(w)*s;if(!vacFree(x,z)&&vacFree(V.x,V.z))return false;V.x=x;V.z=z;return true}
+ if(V.st=='back'){V.t-=dt;if(!move(-.45*dt,V.yaw)||V.t<=0){V.st='turn';V.want=V.yaw+(Math.random()<.5?-1:1)*(1.5+Math.random()*1.4)}}
+ else if(V.st=='turn'){const e=angd(V.want-V.yaw);V.yaw+=Math.sign(e)*Math.min(Math.abs(e),2.2*dt);if(Math.abs(e)<.03)V.st='go'}
+ else{/* 때가 되면 슬슬 아이 쪽으로 */const hunt=T>V.nx&&k!='in'&&k!='sofa'&&k!='scare';if(hunt){const e=angd(Math.atan2(D.x-V.x,D.z-V.z)-V.yaw);V.yaw+=cl(e,-1.5*dt,1.5*dt)}if(!move(.62*dt,V.yaw)){V.st='back';V.t=.3;if(hunt)V.nx=T+4;if(k=='bed'&&a.t>3&&T>V.cd&&Math.hypot(V.x-D.x,V.z-D.z)<1.35)return vacHit(T,1)}}
+ if(k!='in'&&k!='sofa'&&k!='scare'&&Math.hypot(D.x-V.x,D.z-V.z)<.58){if(V.st=='go'||T>V.cd){V.st='back';V.t=.55}if(T>V.cd)vacHit(T,0)}}
+function vacHit(T,bed){const V=VAC,D=ROOM.D,l=Math.hypot(D.x-V.x,D.z-V.z)||1,L=bed?VACB:VACL;V.cd=T+9;V.nx=T+13+Math.random()*12;V.st='back';V.t=.7;let i;do i=Math.random()*L.length|0;while(i==V.n&&L.length>1);V.n=i;ROOM.hold=null;ROOM.act={k:'scare',P:[],i:0,t:0,dx:bed?0:(D.x-V.x)/l,dz:bed?0:(D.z-V.z)/l};ROOM.idle=T;ROOM.va=null;funTone(170,90,.12,.22);bark();setTimeout(()=>{funTone(1320,1320,.09,.05);setTimeout(()=>funTone(990,990,.14,.05),110)},260);say(L[i],2600);if(navigator.vibrate)try{navigator.vibrate(35)}catch(e){}}
+/* 놀라는 몸짓: 펄쩍 뛰며 물러나고, 바들바들 떨다가 한마디 짖음 */
+function vacScare(a,T,dt){const D=ROOM.D,t=a.t,u=Math.min(1,t/.55),s=Math.max(0,1-Math.max(0,t-.5)/1.3);D.want=Math.atan2(VAC.x-D.x,VAC.z-D.z);let y=0
+ if(t<.55){y=Math.sin(u*Math.PI)*.62;const x=D.x+a.dx*1.1*dt,z=D.z+a.dz*1.1*dt;if(rFree(x,z)){D.x=x;D.z=z}const q=Math.sin(u*Math.PI);for(let i=0;i<4;i++){legLoc[i][0]=(i%2?1:-1)*.09*q;legLoc[i][1]=.10*q;legLoc[i][2]=(i<2?1:-1)*.15*q}headPitch=-.42*q;headLoc[1]=.07*q;headRoll=.10*q;tailLoc[0]=0}
+ else{const c=.22*Math.min(1,(t-.55)*6)*(t<1.6?1:Math.max(0,1-(t-1.6)*3));for(let i=0;i<4;i++)legLoc[i][1]=.36*c;y=-.17*c;headYaw=Math.sin(T*46)*.07*s;headRoll=Math.sin(T*53)*.05*s;headPitch=.08;D.x+=Math.sin(T*60)*.0016*s;tailLoc[0]=Math.sin(T*50)*.05*s;if(t>1.55&&!a.w){a.w=1;D.hop=T;bark()}}
+ if(t>2.6)roomStop(T);return {y}}
+/* 모양. 앞이 +z */
+HD.vacFn=()=>{const N=HDC?48:20,lathe=(P,c)=>sGrid(N,P.length-1,(i,j)=>{const a=i/N*6.28318,[q,y]=P[j],A=P[Math.max(0,j-1)],B=P[Math.min(P.length-1,j+1)],dx=B[1]-A[1],dy=A[0]-B[0],l=Math.hypot(dx,dy)||1;return [Math.cos(a)*q,y,Math.sin(a)*q,...sLit(c,Math.cos(a)*dx/l,dy/l,Math.sin(a)*dx/l)]});
+ MT=17;lathe([[.225,.006],[.235,.018],[.235,.03]],'22252a');MT=13;lathe([[.236,.03],[.246,.036],[.248,.075],[.240,.092],[.222,.102],[.205,.104]],'f4f5f3');lathe([[.205,.104],[.200,.101],[.194,.104]],'b9bec2');lathe([[.194,.104],[.10,.106],[0,.106]],'eceeec');
+ lathe([[.074,.104],[.074,.134],[.066,.142],[0,.143]],'2b2f35');MT=17;sGrid(HDC?28:10,1,(i,j)=>{const a=.42+i/(HDC?28:10)*2.30;return [Math.cos(a)*.2505,.040+j*.034,Math.sin(a)*.2505,...sLit('24282d',Math.cos(a),0,Math.sin(a))]});
+ MT=9;for(const s of [-1,1])sBall(s*.060,.058,.2445,.017,.013,.008,'7fe0ff',12,8);sBall(0,.106,.125,.014,.004,.014,'8dffb0',12,6);MT=13;sBall(0,.105,-.125,.026,.005,.026,'cfd4d6',14,6);
+ MT=18;for(let i=0;i<3;i++){const a=.5+i*2.094,c=Math.cos(a),s=Math.sin(a);sBox(.175+c*.05,.004,.165+s*.05,.10,.006,.008,'4a4f55',.002,1,0)}}
+HD.exFn=()=>{MT=9;sBox(0,.12,0,.085,.24,.06,'ff5238',.03,3);sBall(0,.045,0,.048,.048,.036,'ff5238',14,9)}
+/* 충전대 */
+HD.dockFn=()=>{MT=13;sBox(-ROOM.W+.13,0,1.2,.10,.19,.26,'eceeec',.025,3);sBox(-ROOM.W+.24,0,1.2,.2,.012,.24,'d5d9da',.005);MT=9;sBall(-ROOM.W+.182,.15,1.2,.004,.009,.009,'8dffb0',10,6)}
+const vacY=()=>{const a=(VAC.x+.2)/2.62,b=(VAC.z-.35)/2.02;return a*a+b*b<1?.031:.004};
+function vacDraw(P){if(!HD.vac){HD.vac=hdMake(HD.vacFn);HD.ex=hdMake(HD.exFn);HD.dock=hdMake(HD.dockFn)}const d=m=>{hdAt(m);g.drawArrays(g.TRIANGLES,0,m.n)};hdTo(P,0,0,0,0,1);d(HD.dock);hdTo(P,VAC.x,vacY(),VAC.z,VAC.yaw,1);d(HD.vac);const a=ROOM.act;if(a&&a.k=='scare'&&a.t<1.5){const k=a.t<.14?a.t/.14*1.25:a.t<.24?1.25-(a.t-.14)*2.5:a.t>1.3?Math.max(.01,(1.5-a.t)*5):1;hdTo(P,dogX-Math.cos(A)*.50,dogY+.98,dogZ-Math.sin(A)*.50,Math.atan2(X-dogX,Z-dogZ),k*1.25);d(HD.ex)}}
 function enterRoom() {
   if (!g || ROOM.on || anySheet() || !gDone || fetchS || kissS || MAP.busy) return;
   try {
@@ -2832,7 +2862,7 @@ function enterRoom() {
   F.style.opacity = 1, setTimeout(() => {
     MAP.busy = !1, F.style.opacity = 0, ROOM.saved = { X, Z, A, B, CY }, ROOM.on = !0, pushLayer("room"), document.body.classList.add("inroom"), $("titleText").textContent = J("이", "") + "네 집", $("candleMark").hidden = !0, bubble.hidden = !0, ballPos = null;
     const D = ROOM.D;
-    Object.assign(D, { x: 0, z: 3.75, yaw: Math.PI, want: Math.PI, still: 0, look: 0, ph: 0, hop: -9, R: null }), A = 0, B = -0.17, ROOM.va = null, ROOM.hold = null, ROOM.k = 0, ROOM.door = 1, ROOM.idle = performance.now() / 1e3, ROOM.act = { k: "in", P: [[0, 1.5]], i: 0, t: 0 }, roomPics(), setTimeout(() => {
+    Object.assign(D, { x: 0, z: 3.75, yaw: Math.PI, want: Math.PI, still: 0, look: 0, ph: 0, hop: -9, R: null }), A = 0, B = -0.17, ROOM.va = null, ROOM.hold = null, ROOM.k = 0, ROOM.door = 1, ROOM.idle = performance.now() / 1e3, ROOM.act = { k: "in", P: [[0, 1.5]], i: 0, t: 0 }, vacReset(), roomPics(), setTimeout(() => {
       ROOM.on && say("집이다! 🏠", 2200);
     }, 900);
   }, 190);
@@ -2865,7 +2895,8 @@ function roomStep(t, dts) {
   const T = t / 1e3, D = ROOM.D;
   let u = m + (keys.KeyD || 0) - (keys.KeyA || 0), v = n + (keys.KeyS || 0) - (keys.KeyW || 0);
   const inp = Math.abs(u) + Math.abs(v) > 0.06;
-  if (inp && ROOM.act && ROOM.act.k != "in" && roomStop(T), ROOM.act && ROOM.act.k == "in" && (u = v = 0), inp && (ROOM.idle = T), (inp || A !== ROOM.la) && (ROOM.va = null), ROOM.va != null && ROOM.act) {
+  const sc=ROOM.act&&ROOM.act.k=='scare'&&ROOM.act.t<1.1;
+  if (inp && ROOM.act && ROOM.act.k != "in" && !sc && roomStop(T), ROOM.act && (ROOM.act.k == "in" || sc) && (u = v = 0), inp && (ROOM.idle = T), (inp || A !== ROOM.la) && (ROOM.va = null), ROOM.va != null && ROOM.act) {
     const e = angd(ROOM.va - A);
     A += e * Math.min(1, dts * 2.2);
   }
@@ -2917,6 +2948,7 @@ function roomStep(t, dts) {
     const F = ROOM.fr.filter((f2) => f2.k == "photo");
     roomSet(F[ROOM.ni = ((ROOM.ni || 0) + 1) % F.length], 1);
   }
+  vacStep(T, dts);
   tvStep(T);
 }
 function roomPose(a, T, dt) {
@@ -2928,6 +2960,7 @@ function roomPose(a, T, dt) {
     const k = Math.min(1, a.t / 0.9);
     return D.want = 0.9, tuck(k), headPitch = 0.3 * k, headRoll = 0.16 * k, ROOM.zz = k > 0.9, a.t > 1.2 && (a.n || 0) < a.t - 1.2 && (a.n = (a.n || 0) + 6, say("쿨쿨… 💤", 2600)), a.t > 26 && (roomStop(T), say("잘 잤다~ 😊", 2e3)), { y: -0.17 * k + (k > 0.9 ? Math.sin(T * 1.7) * 0.012 + 0.09 : 0.09 * k) };
   }
+  if (a.k == "scare") return vacScare(a, T, dt);
   if (a.k == "sofa") {
     a.up = !0;
     const k = Math.min(1, a.t / 0.45);
@@ -2982,7 +3015,7 @@ function roomDraw(T) {
   const fl = 0.98 + Math.sin(T * 7) * 0.012 + Math.sin(T * 11.3) * 0.01, TN = n ? [0.86 * fl, 0.72 * fl, 0.6 * fl] : SKY.dark ? [1 * fl, 0.9 * fl, 0.8 * fl] : [1, 0.98, 0.95], dr = (q, x, y, z, yw = 0, k = 1, pt = 0, rl = 0) => {
     g.uniform1f(us, k), g.uniform4f(uo, x, y, z, yw), g.uniform1f(up, pt), g.uniform1f(ur, rl), g.drawArrays(g.TRIANGLES, q[0], q[1]);
   };
-  g.uniform3f(ut, ...TN), bgFade(STG.fade[0], n ? 0.03 : 0.17), HD.on || (dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5)), bgFade(0, 0), g.uniform3f(ut, 1.15, 1.1, 1);
+  g.uniform3f(ut, ...TN), bgFade(STG.fade[0], n ? 0.03 : 0.17), HD.on || (dr(P.room, 0, 0, 0), dr(P.door, -0.62, 0, ROOM.L + 0.03, ROOM.door * 1.5), dr(P.vac, VAC.x, vacY(), VAC.z, VAC.yaw)), bgFade(0, 0), g.uniform3f(ut, 1.15, 1.1, 1);
   for (let i = 0; i < (HD.on ? 0 : 15); i++) {
     const u = (T * 1.3 + i * 0.37) % 1, x = -0.44 + i % 5 * 0.22 + Math.sin(T * 5 + i * 2) * 0.04;
     dr(P.fire[u < 0.3 ? 2 : u < 0.65 ? 1 : 0], x * (1 - u * 0.45), 0.17 + u * 0.5, -ROOM.L + 0.78 + i % 2 * 0.05, Math.sin(T * 3 + i) * 0.3, 1.35 * (1 - u * 0.7));
@@ -3447,7 +3480,7 @@ function hdCam(){const w=c.width,h=c.height,f=Math.max(1.05,Math.min(1.45,1.37*w
 function hdYard(T){hdTick();if(!HD.on)return;hdLive(T,0);const L=HD.L=hdLight(0),C=hdCam();hdShadow(L,0);hdTexs();g.viewport(0,0,c.width,c.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);hdYardDraw(L,C,T,HD.gr);hdGrab();hdTexs();hdUse(HD.dyn,L,C,0,T);hdLive0(HD.dyn);HD.Lc=L;HD.Cc=C;HD.ic=0;HD.Tc=T;g.uniform1f(hdL(HD.dyn,'al'),1);bindMain(MAINBUF)}
 /* 창밖 풍경: 진짜 마당을 그려서 창에 붙임 */
 function hdWindow(f){if(!HD.wf)HD.wf=hdFb(1024,512,1);HD.nopet=1;const L=hdLight(0),C={X:5.2,Y:1.9,Z:2.2,A:1.75,B:.03,fy:-2.1,fx:2.1*1.6/3.1,flip:1};hdShadow(L,0);hdTexs();g.bindFramebuffer(g.FRAMEBUFFER,HD.wf.f);g.viewport(0,0,1024,512);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);hdYardDraw(L,C,performance.now()/1000,.6);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,c.width,c.height);HD.nopet=0;f.tex=HD.wf.t;g.useProgram(p);bindMain(MAINBUF)}
-function hdRoom(T){hdTick();if(!HD.on)return;hdLive(T,1);if(!HD.rm){HD.rm=hdMake(HD.roomFn);HD.door=hdMake(HD.doorFn)}const L=HD.L=hdLight(1),C=hdCam();hdShadow(L,1);hdTexs();g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.disable(g.BLEND);const P=HD.solid;hdUse(P,L,C,1,T);hdTo(P,0,0,0,0,1);hdAt(HD.rm);g.drawArrays(g.TRIANGLES,0,HD.rm.n);hdTo(P,-.62,0,ROOM.L+.03,ROOM.door*1.5,1);hdAt(HD.door);g.drawArrays(g.TRIANGLES,0,HD.door.n);hdOff();
+function hdRoom(T){hdTick();if(!HD.on)return;hdLive(T,1);if(!HD.rm){HD.rm=hdMake(HD.roomFn);HD.door=hdMake(HD.doorFn)}const L=HD.L=hdLight(1),C=hdCam();hdShadow(L,1);hdTexs();g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.disable(g.BLEND);const P=HD.solid;hdUse(P,L,C,1,T);hdTo(P,0,0,0,0,1);hdAt(HD.rm);g.drawArrays(g.TRIANGLES,0,HD.rm.n);hdTo(P,-.62,0,ROOM.L+.03,ROOM.door*1.5,1);hdAt(HD.door);g.drawArrays(g.TRIANGLES,0,HD.door.n);vacDraw(P);hdOff();
  g.useProgram(HD.fl);g.uniform1i(hdL(HD.fl,'nt'),0);g.uniform4f(hdL(HD.fl,'cam'),C.X,C.Z,C.A,C.B);g.uniform1f(hdL(HD.fl,'cyy'),C.Y);g.uniform2f(hdL(HD.fl,'f'),C.fx,C.fy);g.enable(g.BLEND);g.blendFuncSeparate(g.ONE,g.ONE,g.ZERO,g.ONE);g.depthMask(false);g.bindBuffer(g.ARRAY_BUFFER,HD.fq);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,12,0);for(const [x,z,k,o] of [[0,.98,.52,0],[-.17,.93,.38,7],[.2,.95,.34,13]]){g.uniform1f(hdL(HD.fl,'T'),T%600+o);g.uniform4f(hdL(HD.fl,'fb'),x,.2,-ROOM.L+z,k);g.drawArrays(g.TRIANGLES,0,6)}g.depthMask(true);g.disable(g.BLEND);
  hdGrab();hdTexs();hdUse(HD.dyn,L,C,1,T);hdLive0(HD.dyn);HD.Lc=L;HD.Cc=C;HD.ic=1;HD.Tc=T;g.uniform1f(hdL(HD.dyn,'al'),1)}
 /* 밝은 곳 번짐과 가장자리 어둡게 */
