@@ -644,6 +644,11 @@ const stageOf=fur=>{const hx=c=>{const n=parseInt(c,16);return [n>>16,n>>8&255,n
  return {k,rug,...S,fade:[0,.1]}}
 const STG=stageOf(DOG.face||DOG.fur)
 let g = c.getContext("webgl"), p = g && g.createProgram();
+/* 폰이 3D 그래픽을 꺼 버리면(찡그린 얼굴과 하얀 화면) 하던 것을 저장하고 저절로 다시 엶. 자꾸 꺼지면 그림을 가볍게 */
+window._low=0;try{window._low=+sessionStorage.getItem('glow')||0}catch(e){}
+c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(window._gl9)return;window._gl9=1;let n=1;try{const N=Date.now(),L=JSON.parse(sessionStorage.getItem('glre')||'[]').filter(t=>N-t<6e5);L.push(N);n=L.length;sessionStorage.setItem('glre',JSON.stringify(L));if(n>1)sessionStorage.setItem('glow','1')}catch(x){}
+ const d=document.createElement('div');d.id='glRe';d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#8fd0f5,#d9f0c4);color:#4a3728;font-weight:900;font-size:19px;text-align:center';d.innerHTML='<div style="font-size:54px">🐾</div><div>그림을 다시 불러오는 중이에요…</div>';document.body.append(d);const re=()=>{try{history.replaceState(null,'')}catch(x){}location.reload()};
+ setTimeout(()=>{try{window._glSave&&window._glSave()}catch(x){}if(n>4){const b=document.createElement('button');b.textContent='다시 열기';b.style.cssText='font:inherit;padding:12px 26px;border-radius:16px;border:0;background:#ff9d4a;color:#fff';b.onclick=re;d.lastChild.textContent='폰이 많이 바쁜가 봐요. 잠시 뒤 눌러 주세요';d.append(b)}else if(document.hidden)document.addEventListener('visibilitychange',()=>document.hidden||re());else setTimeout(re,500)},50)})
 if (g) {
   const o = g.getUniformLocation.bind(g), M = /* @__PURE__ */ new WeakMap();
   g.getUniformLocation = (P, n) => {
@@ -3485,7 +3490,7 @@ function hdInit(){try{
  HD.f2=hdFb(2048,2048);HD.f1=hdFb(512,512);HD.fo=hdFb(256,256,1);g.bindTexture(g.TEXTURE_2D,HD.fo.t);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
  /* 풀: 한 칸 분량을 돌려 씀 */
  {let s=31;const r=()=>(s=s*16807%2147483647)/2147483647,n=HD.gn=3600,B=new ArrayBuffer(n*20),F=new Float32Array(B),U=new Uint8Array(B);for(let i=0;i<n;i++){F[i*5]=r()*2.5;F[i*5+1]=r()*2.5;F[i*5+2]=r();F[i*5+3]=.1+r()*.12+(r()<.12?.09:0);for(let k=0;k<4;k++)U[i*20+16+k]=r()*255}HD.gi=buf(new Uint8Array(B));const v=[],L=[0,.3,.58,.82,1];for(let i=0;i<4;i++){const a=L[i],b=L[i+1];v.push(-1,a,0,1,a,0,1,b,0);if(i<3)v.push(-1,a,0,1,b,0,-1,b,0)}HD.gv=buf(new Float32Array(v));HD.gvn=v.length/3}
- hdPlace();hdPetInit();HD.f0=p;HD.wait=1;hdWaitAll(()=>{p=HD.dyn;g.useProgram(p);HD.on=true;window._aq=()=>Math.min(devicePixelRatio,HD.R);})
+ hdPlace();hdPetInit();HD.f0=p;HD.wait=1;hdWaitAll(()=>{p=HD.dyn;g.useProgram(p);HD.on=true;window._aq=()=>Math.min(devicePixelRatio,window._low?1.15:HD.R);})
 }catch(e){hdFail(e)}}
 /* 무늬는 뒤에서 따로 만들고, 그림 프로그램이 다 준비되면 시작 */
 function hdWaitAll(ok){let D=null;const own=()=>{if(!D)D=hdNoiseData()},t0=performance.now(),nz=window.__nz;if(nz){if(nz.d)D=nz.d;else{nz.f=d=>D=D||d;setTimeout(own,2500)}}else try{const u=URL.createObjectURL(new Blob(['onmessage=()=>{const D=('+hdNoiseData+')();postMessage(D,[D.buffer])}'],{type:'text/javascript'})),W=new Worker(u);W.onmessage=e=>{D=D||e.data;W.terminate();URL.revokeObjectURL(u)};W.onerror=own;W.postMessage(0);setTimeout(own,2500)}catch(e){own()}
