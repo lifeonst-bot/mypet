@@ -1090,7 +1090,7 @@ function draw(t) {
       bgFade(0, 0), HD.on || (stageFx(0, dogX - Math.sin(A) * -0.9, 1.25, dogZ - Math.cos(A) * 0.9, -A, 1, SKY.night ? 0.035 : 0.075), stageFx(1, dogX, 0.05, dogZ, dogYaw, 1, 0.1)), g.uniform1f(usc, DS), g.uniform1f(un, 0.25), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw), g.uniform3f(ul, 0, 0, 0), hdK(1), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), hdK(2), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6), hdK(0);
       {
         const ur2 = g.getUniformLocation(p, "rl"), upt = g.getUniformLocation(p, "pt");
-        g.uniform4f(uo, dogX + Math.sin(dogYaw) * HZ * DS, dogY + HP * DS, dogZ + Math.cos(dogYaw) * HZ * DS, dogYaw + headYaw), g.uniform3f(ul, ...headLoc), g.uniform1f(ur2, headRoll), g.uniform1f(upt, headPitch), g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6), g.uniform1f(ur2, 0), g.uniform1f(upt, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw);
+        g.uniform4f(uo, dogX + Math.sin(dogYaw) * HZ * DS, dogY + HP * DS, dogZ + Math.cos(dogYaw) * HZ * DS, dogYaw + headYaw), g.uniform3f(ul, ...headLoc), g.uniform1f(ur2, headRoll), g.uniform1f(upt, headPitch), (HD.blink||HDS.b2>0?headNoEye(hatStart):g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6)), g.uniform1f(ur2, 0), g.uniform1f(upt, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw);
       }
       for (let k = 0; k < 4; k++)
         hdK(4), g.uniform3f(ul, ...legLoc[k]), g.drawArrays(g.TRIANGLES, (legStart + k * LEGF) / 6, LEGF / 6), hdK(0);
@@ -2574,7 +2574,7 @@ function roomBuild() {
   });
   P.door = DR, P.vac = part(HD.vacFn), P.kit = Object.fromEntries(Object.keys(HD.kit).map((n) => [n, part(HD.kit[n])])), P.fire = ["ff7a1a", "ffb52e", "ffe27a"].map((c, i) => part(() => rb(0, 0, 0, 0.2 - 0.04 * i, 0.34 - 0.06 * i, 0.16 - 0.03 * i, c))), P.lt = ["ff3b3b", "ffd23f", "29b6f6", "66ff7a", "ff7fd0"].map((c) => part(() => rb(0, 0, 0, 0.09, 0.09, 0.09, c))), P.lid = part(() => {
     for (const s of [-1, 1])
-      box(s * 0.26, 0.05, 0.715, 0.31, 0.34, 0.09, DOG.lid), box(s * 0.26, 0.16, 0.765, 0.22, 0.045, 0.03, "2b1d18");
+      box(s * 0.26, 0.17, 0.675, 0.22, 0.045, 0.05, "2b1d18");
   }), P.toy = [part(() => {
     rb(0, -0.05, 0, 0.34, 0.1, 0.12, "f7f1e3");
     for (const s of [-1, 1]) for (const e of [-1, 1]) rb(s * 0.18, -0.07, e * 0.06, 0.12, 0.13, 0.12, "f7f1e3");
@@ -3081,7 +3081,7 @@ function roomDraw(T) {
   g.uniform3f(ut, lum, lum * 0.98, lum * 0.94), nap && (hd(), g.drawArrays(g.TRIANGLES, ...P.lid)), bindMain(MAINBUF), HD.on || stageFx(1, dogX, 0.045, dogZ, dogYaw, DS, 0.1), g.uniform3f(ut, lum, lum * 0.98, lum * 0.94), g.uniform1f(m1("nz"), 0.25), g.uniform1f(us, DS), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform4f(uo, dogX, dogY, dogZ, dogYaw), g.uniform3f(ul, 0, 0, 0), hdK(1), g.drawArrays(g.TRIANGLES, dogStart / 6, (headStart - dogStart) / 6), g.uniform3f(ul, ...tailLoc), hdK(2), g.drawArrays(g.TRIANGLES, tailStart / 6, (legStart - tailStart) / 6), hdK(0);
   for (let k = 0; k < 4; k++)
     hdK(4), g.uniform3f(ul, ...legLoc[k]), g.drawArrays(g.TRIANGLES, (legStart + k * LEGF) / 6, LEGF / 6), hdK(0);
-  hd(), g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6), hdPetX(DS, nap), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform3f(ul, 0, 0, 0), g.uniform1f(us, 1);
+  hd(), (nap||HD.blink||HDS.b2>0?headNoEye(hatStart):g.drawArrays(g.TRIANGLES, headStart / 6, (hatStart - headStart) / 6)), hdPetX(DS, nap), g.uniform1f(ur, 0), g.uniform1f(up, 0), g.uniform3f(ul, 0, 0, 0), g.uniform1f(us, 1);
   const Q = ROOM.sp;
   g.useProgram(Q);
   const v = (k) => g.getUniformLocation(Q, k), ap = g.getAttribLocation(Q, "pos"), au = g.getAttribLocation(Q, "uv");
@@ -3963,9 +3963,11 @@ function hdGrab(){/* 아이를 그리기 전 화면만 담아 아이에게는 �
 function hdPost(){hdBack();if(!HD.on||HD.q<2||!HD.pt)return;const w=c.width,h=c.height,a=w>>2,b=h>>2;if(HD.pw!=w||HD.ph!=h)return;g.activeTexture(g.TEXTURE0);
  g.disable(g.DEPTH_TEST);g.disable(g.BLEND);hdOff();g.bindBuffer(g.ARRAY_BUFFER,HD.quad);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,8,0);const ps=(P,f,t,x,y,k)=>{g.useProgram(P);g.bindFramebuffer(g.FRAMEBUFFER,f?f.f:null);g.viewport(0,0,f?a:w,f?b:h);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(hdL(P,'t'),0);g.uniform2f(hdL(P,'px'),x,y);g.uniform1f(hdL(P,'k'),k);g.drawArrays(g.TRIANGLES,0,3)};
  ps(HD.b1,HD.p1,HD.pt,1/w,1/h,HD.L&&HD.L.n>.5?.97:.86);ps(HD.b2,HD.p2,HD.p1.t,1.6/a,0,0);ps(HD.b2,HD.p1,HD.p2.t,0,1.6/b,0);ps(HD.b2,HD.p2,HD.p1.t,3.4/a,0,0);ps(HD.b2,HD.p1,HD.p2.t,0,3.4/b,0);g.enable(g.BLEND);g.blendFuncSeparate(g.ONE,g.SRC_ALPHA,g.ZERO,g.ONE);ps(HD.b3,null,HD.p1.t,0,0,HD.L&&HD.L.n>.5?.42:.16);g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.useProgram(p);bindMain(MAINBUF)}
+/* 눈 감을 때: 뜬 눈을 빼고 머리를 그리기 (눈 위에 판을 덮으면 회색으로 튀어나와 보임) */
+let HEADNE=null;function headNoEye(end){if(!HEADNE){HEADNE=[];const q=parseInt(DOG.lid,16),L=[q>>16,q>>8&255,q&255].map(v=>Math.max(v,1)/255);let st=-1;for(let i=headStart;i<end;i+=18){let e=1;const sg=Math.sign(data[i]);for(let k=0;k<18&&e;k+=6){const x=data[i+k]*sg,y=data[i+k+1],z=data[i+k+2];if(x<.07||x>.45||y<.02||y>.44||z<.62||z>.9)e=0}if(e&&L&&Math.abs(data[i+3]/L[0]-data[i+4]/L[1])<.03&&Math.abs(data[i+4]/L[1]-data[i+5]/L[2])<.03&&data[i+3]>L[0]*.75)e=0;if(!e&&st<0)st=i;if(e&&st>=0){HEADNE.push([st,i-st]);st=-1}}if(st>=0)HEADNE.push([st,end-st])}for(const [a,n] of HEADNE)g.drawArrays(g.TRIANGLES,a/6,n/6)}
 function hdLidFn() {
     for (const s of [-1, 1])
-      box(s * 0.26, 0.05, 0.715, 0.31, 0.34, 0.09, DOG.lid), box(s * 0.26, 0.16, 0.765, 0.22, 0.045, 0.03, "2b1d18");
+      box(s * 0.26, 0.17, 0.675, 0.22, 0.045, 0.05, "2b1d18");
 }
 /* ===== 아이: 숨쉬기, 눈 깜빡임, 꼬리 ===== */
 const hdK=v=>{if(!HD.on)return;g.uniform1f(g.getUniformLocation(p,'pk'),v==4?0:v);g.uniform1f(g.getUniformLocation(p,'dim'),HDDIM[v])};
